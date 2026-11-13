@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title }} · {{ site_name }}</title>
+  <meta name="description" content="{{ meta_description }}">
+  <meta name="theme-color" content="#0790d4">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="canonical" href="{{ request.url.replace(query='') }}">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', path='favicon/apple-touch-icon.png') }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', path='favicon/favicon-32x32.png') }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', path='favicon/favicon-16x16.png') }}">
+  <link rel="icon" href="{{ url_for('static', path='favicon/favicon.ico') }}">
+  <link rel="manifest" href="{{ url_for('static', path='site.webmanifest') }}">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site_name }}">
+  <meta property="og:title" content="{{ page_title }} · {{ site_name }}">
+  <meta property="og:description" content="{{ meta_description }}">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=1200&q=80">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ url_for('static', path='css/main.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}page-default{% endblock %}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  {% include "partials/navbar.html" %}
+  {% include "partials/flashes.html" %}
+
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/footer.html" %}
+
+  <script src="{{ url_for('static', path='js/main.js') }}" defer></script>
+  <script src="{{ url_for('static', path='js/carousel.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,67 @@
+{% from "partials/icons.html" import icon %}
+<footer class="site-footer">
+  <div class="footer__glow footer__glow--one" aria-hidden="true"></div>
+  <div class="footer__glow footer__glow--two" aria-hidden="true"></div>
+
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a class="brand brand--footer" href="/" aria-label="MimiFua home">
+        <span class="brand__mark">{{ icon("washing-machine", "h-6 w-6", 1.7) }}</span>
+        <span class="brand__word">mimi<span>fua</span></span>
+      </a>
+      <p class="footer__blurb">
+        Nairobi's friendliest laundry studio. We pick up, clean with care and
+        bring everything back fresh — so your weekends belong to you again.
+      </p>
+      <div class="footer__socials">
+        {% for social in socials %}
+        <a href="{{ social.href }}" class="footer__social" aria-label="{{ social.label }}" target="_blank" rel="noreferrer">
+          {{ icon(social.icon, "h-4 w-4") }}
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="footer__column">
+      <h2 class="footer__heading">Explore</h2>
+      <a href="/">Home</a>
+      <a href="/about-us">Our story</a>
+      <a href="/our-services">Services &amp; pricing</a>
+      <a href="/faqs">FAQs</a>
+      <a href="/contact-us">Contact</a>
+    </div>
+
+    <div class="footer__column">
+      <h2 class="footer__heading">Services</h2>
+      {% for service in footer_services %}
+      <a href="/our-services#{{ service.slug }}">{{ service.name }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="footer__column footer__column--contact">
+      <h2 class="footer__heading">Say hello</h2>
+      <a href="{{ contact.phone_href }}">{{ icon("phone", "h-4 w-4") }} {{ contact.phone }}</a>
+      <a href="mailto:{{ contact.email }}">{{ icon("mail", "h-4 w-4") }} {{ contact.email }}</a>
+      <p>{{ icon("map-pin", "h-4 w-4") }} {{ contact.address }}</p>
+      <p>{{ icon("clock", "h-4 w-4") }} {{ contact.hours_week }}</p>
+    </div>
+
+    <div class="footer__newsletter">
+      <span class="footer__eyebrow">{{ icon("sparkles", "h-4 w-4") }} The fresh sheet</span>
+      <h2 class="footer__newsletter-title">Laundry tips, offers and the odd meme.</h2>
+      <p>One short email a month. Unsubscribe whenever you like.</p>
+      <form action="/newsletter" method="post" class="newsletter-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="next_path" value="{{ current_path }}">
+        <label class="sr-only" for="newsletter-email">Email address</label>
+        <input id="newsletter-email" type="email" name="email" class="newsletter-form__input" placeholder="you@example.com" required autocomplete="email">
+        <button type="submit" class="btn btn--sun btn--sm">Join the list {{ icon("arrow-right", "h-4 w-4") }}</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="container footer__bottom">
+    <p>© {{ current_year }} MiMi Fua Business Hub. All rights reserved.</p>
+    <p class="footer__made">Made fresh in Nairobi {{ icon("heart", "h-4 w-4") }}</p>
+  </div>
+</footer>

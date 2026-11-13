@@ -1,0 +1,329 @@
+// Accessible, JS-enhanced carousel. Without JS every slide still renders in
+// the stacked grid; JS adds the active state, controls and autoplay.
+
+.carousel {
+  position: relative;
+
+  &__viewport {
+    position: relative;
+    display: grid;
+  }
+
+  &__slide {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px) scale(0.985);
+    transition:
+      opacity 0.55s $ease,
+      transform 0.55s $ease,
+      visibility 0s linear 0.55s;
+    pointer-events: none;
+
+    &.is-active {
+      position: relative;
+      z-index: 1;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition-delay: 0s;
+      pointer-events: auto;
+    }
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  &__buttons {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  &__button {
+    display: grid;
+    place-items: center;
+    width: 2.85rem;
+    height: 2.85rem;
+    border: 1px solid $border-strong;
+    border-radius: $radius-pill;
+    background: $white;
+    color: $navy-900;
+    box-shadow: $shadow-sm;
+    transition:
+      transform 0.25s $ease,
+      background-color 0.25s $ease,
+      border-color 0.25s $ease,
+      color 0.25s $ease;
+
+    &:hover {
+      border-color: $brand-500;
+      background: $brand-50;
+      color: $brand-700;
+      transform: translateY(-2px);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &--overlay {
+      position: absolute;
+      top: 50%;
+      z-index: 3;
+      border-color: rgba($white, 0.5);
+      background: rgba($white, 0.9);
+      color: $navy-900;
+      transform: translateY(-50%);
+      backdrop-filter: blur(4px);
+
+      &:hover {
+        background: $white;
+        transform: translateY(-50%) scale(1.05);
+      }
+
+      &.service-carousel__prev {
+        left: 1rem;
+      }
+
+      &.service-carousel__next {
+        right: 1rem;
+      }
+    }
+  }
+
+  &__dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+
+  &__dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: $radius-pill;
+    background: rgba($navy-900, 0.2);
+    transition:
+      width 0.35s $ease,
+      background-color 0.35s $ease;
+
+    &:hover {
+      background: rgba($navy-900, 0.4);
+    }
+
+    &.is-active {
+      width: 1.6rem;
+      background: $brand-600;
+    }
+
+    &--light,
+    .carousel__dots--light & {
+      background: rgba($white, 0.38);
+
+      &:hover {
+        background: rgba($white, 0.65);
+      }
+
+      &.is-active {
+        background: $white;
+      }
+    }
+  }
+
+  &__counter {
+    color: $muted;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+
+    &--light {
+      color: rgba($white, 0.9);
+      text-shadow: 0 1px 8px rgba($navy-950, 0.4);
+    }
+  }
+
+  &__progress {
+    position: relative;
+    height: 3px;
+    margin-top: 1rem;
+    overflow: hidden;
+    border-radius: $radius-pill;
+    background: rgba($navy-900, 0.08);
+
+    span {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, $brand-500, $sun-400);
+      transition: width 0.5s $ease;
+    }
+  }
+}
+
+// Testimonial treatment
+.testimonial-carousel {
+  .carousel__viewport {
+    overflow: visible;
+  }
+}
+
+.testimonial-slide {
+  &__inner {
+    position: relative;
+    padding: clamp(1.6rem, 4.5vw, 3rem);
+    border: 1px solid $border;
+    border-radius: $radius-xl;
+    background:
+      radial-gradient(circle at 95% 0%, rgba($sun-300, 0.22), transparent 34%),
+      $white;
+    box-shadow: $shadow-soft;
+  }
+
+  &__quote {
+    position: absolute;
+    top: clamp(1.2rem, 3vw, 2rem);
+    right: clamp(1.2rem, 3vw, 2rem);
+    color: rgba($brand-200, 0.85);
+  }
+
+  &__stars {
+    margin-bottom: 0.9rem;
+  }
+
+  blockquote {
+    max-width: 52rem;
+    color: $navy-900;
+    font-family: $font-display;
+    font-size: clamp(1.25rem, 2.8vw, 1.9rem);
+    font-weight: 500;
+    line-height: 1.42;
+    letter-spacing: -0.015em;
+  }
+
+  &__person {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+
+    img {
+      width: 3rem;
+      height: 3rem;
+      border: 2px solid $white;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: $shadow-sm;
+    }
+
+    strong {
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    span {
+      color: $muted;
+      font-size: 0.78rem;
+    }
+  }
+}
+
+// Service gallery treatment
+.service-carousel {
+  overflow: hidden;
+  border-radius: $radius-xl;
+  background: $navy-900;
+  box-shadow: $shadow-soft;
+
+  .carousel__viewport {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+
+  .carousel__slide {
+    inset: 0;
+    margin: 0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__footer {
+    position: absolute;
+    right: 1.1rem;
+    bottom: 1.1rem;
+    left: 1.1rem;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid rgba($white, 0.18);
+    border-radius: $radius-pill;
+    background: rgba($navy-950, 0.45);
+    backdrop-filter: blur(8px);
+  }
+
+  .carousel__progress--overlay {
+    position: absolute;
+    right: 1.1rem;
+    bottom: 0.55rem;
+    left: 1.1rem;
+    z-index: 3;
+    margin: 0;
+    background: rgba($white, 0.2);
+  }
+}
+
+@include below(700px) {
+  .carousel__controls {
+    flex-wrap: wrap;
+  }
+
+  .carousel__dot {
+    width: 0.45rem;
+    height: 0.45rem;
+
+    &.is-active {
+      width: 1.2rem;
+    }
+  }
+
+  .carousel__button {
+    width: 2.5rem;
+    height: 2.5rem;
+
+    &--overlay {
+      top: auto;
+      bottom: 4rem;
+      transform: none;
+
+      &:hover {
+        transform: scale(1.04);
+      }
+
+      &.service-carousel__prev {
+        left: 0.7rem;
+      }
+
+      &.service-carousel__next {
+        right: 0.7rem;
+      }
+    }
+  }
+
+  .service-carousel .carousel__viewport {
+    aspect-ratio: 1 / 1;
+  }
+}

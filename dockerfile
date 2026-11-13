@@ -1,20 +1,23 @@
-FROM node:24-alpine
+FROM python:3.13-slim
 
-# default workdir
-WORKDIR /usr/src/app
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
 
-EXPOSE 4200
+WORKDIR /app
 
-# copy these early for layer caches
-COPY package* .
+COPY requirements.txt ./
+RUN python -m pip install --upgrade pip && \
+    python -m pip install -r requirements.txt
 
-# install needed deps
-RUN npm i -g typescript
-RUN npm i -g @angular/cli
-RUN npm i
+COPY app ./app
 
-# copy the source code later. cache retained incase of changes
-COPY . .
+RUN useradd --create-home --shell /usr/sbin/nologin mimifua && \
+    mkdir -p /app/data && \
+    chown -R mimifua:mimifua /app
 
-# server the app allowing acess from outside container
-CMD ["ng","serve","--host","0.0.0.0"]
+USER mimifua
+
+EXPOSE 8000
+
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]

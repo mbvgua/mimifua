@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block body_class %}page-about{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero--about">
+  <div class="page-hero__bubbles" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="container page-hero__grid">
+    <div class="page-hero__copy" data-reveal>
+      <span class="eyebrow">{{ icon("heart", "h-4 w-4") }} Our story</span>
+      <h1 class="page-hero__title">Laundry people,<br><span class="highlight highlight--underline">not laundry machines.</span></h1>
+      <p class="page-hero__body">
+        We are a small Nairobi team with a slightly obsessive approach to clean
+        clothes. Careful sorting, honest timelines and a genuine love for a
+        well-folded pile.
+      </p>
+      <div class="page-hero__actions">
+        <a href="/our-services" class="btn btn--primary">Explore our services {{ icon("arrow-right", "h-4 w-4") }}</a>
+        <a href="/contact-us" class="btn btn--text">Come say hello {{ icon("arrow-up-right", "h-4 w-4") }}</a>
+      </div>
+    </div>
+
+    <div class="page-hero__collage" data-reveal data-reveal-delay="120">
+      <div class="page-hero__collage-main">
+        <img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=1000&q=80" alt="A calm, organised laundry room with a washing machine" width="1000" height="1200">
+      </div>
+      <div class="page-hero__collage-small">
+        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=640&q=80" alt="A MimiFua team member carefully cleaning a home" width="640" height="640" loading="lazy">
+      </div>
+      <div class="page-hero__badge">
+        <span class="page-hero__badge-icon">{{ icon("washing-machine", "h-5 w-5", 1.7) }}</span>
+        <div><strong>Since 2021</strong><span>Westlands, Nairobi</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section story story--page">
+  <div class="container story__grid story__grid--page">
+    <div class="story__copy" data-reveal>
+      <span class="eyebrow">{{ icon("sparkles", "h-4 w-4") }} How we began</span>
+      <h2 class="section-title">A very full basket. A very good idea.</h2>
+      <p>
+        In 2019, Amina was juggling a demanding job, a young family and a laundry
+        basket that seemed to refill itself overnight. The local options were
+        either slow, rough on clothes, or impossible to reach after work.
+      </p>
+      <p>
+        She sketched a different kind of laundry service: one that came to you,
+        treated every garment with care, and told you honestly when it would be
+        back. Two years later, MimiFua opened its first hub in Westlands with two
+        machines, one rider and a very optimistic WhatsApp number.
+      </p>
+      <p>
+        We have grown since then — more machines, more riders, nine
+        neighbourhoods — but the promise has not changed. Careful work, clear
+        communication and clothes that come home better than you left them.
+      </p>
+      <div class="story__signature">
+        <span class="story__signature-mark">A</span>
+        <div><strong>Amina Wanjiru</strong><span>Founder, MimiFua</span></div>
+      </div>
+    </div>
+
+    <div class="story__visual story__visual--page" data-reveal data-reveal-delay="120">
+      <img src="https://images.unsplash.com/photo-1567113463300-102a7eb3cb26?auto=format&fit=crop&w=900&q=80" alt="Hands folding a neat pile of clean laundry" width="900" height="1100" loading="lazy">
+      <div class="story__quote">
+        {{ icon("quote", "h-6 w-6") }}
+        <p>“If it touches your skin, it deserves our full attention.”</p>
+      </div>
+      <span class="story__since">Est. 2021</span>
+    </div>
+  </div>
+</section>
+
+<section class="section values">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="eyebrow">{{ icon("shield", "h-4 w-4") }} What we stand for</span>
+      <h2 class="section-title">The small things, done properly.</h2>
+      <p class="section-lead">These are not poster values. They are the checks we run every day.</p>
+    </div>
+
+    <div class="values__grid">
+      {% for value in values %}
+      <article class="value-card" data-reveal data-reveal-delay="{{ loop.index0 * 100 }}">
+        <span class="value-card__icon">{{ icon(value.icon, "h-6 w-6") }}</span>
+        <h3>{{ value.title }}</h3>
+        <p>{{ value.body }}</p>
+        <span class="value-card__number">0{{ loop.index }}</span>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section timeline">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{{ icon("clock", "h-4 w-4") }} The journey</span>
+        <h2 class="section-title">From one basket to nine neighbourhoods.</h2>
+      </div>
+      <p class="section-lead">A few moments we are proud of — and a lot of folded towels in between.</p>
+    </div>
+
+    <ol class="timeline__list">
+      {% for moment in timeline %}
+      <li class="timeline__item" data-reveal data-reveal-delay="{{ loop.index0 * 90 }}">
+        <span class="timeline__year">{{ moment.year }}</span>
+        <div class="timeline__content">
+          <h3>{{ moment.title }}</h3>
+          <p>{{ moment.body }}</p>
+        </div>
+        <span class="timeline__dot" aria-hidden="true"></span>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section team">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{{ icon("users", "h-4 w-4") }} The humans</span>
+        <h2 class="section-title">Real people. Very clean hands.</h2>
+      </div>
+      <p class="section-lead">The team behind your freshly folded pile. Say hello when the rider arrives.</p>
+    </div>
+
+    <div class="team__grid">
+      {% for member in team %}
+      <article class="team-card" data-reveal data-reveal-delay="{{ loop.index0 * 80 }}">
+        <div class="team-card__photo">
+          <img src="{{ member.photo }}" alt="Portrait of {{ member.name }}" width="480" height="560" loading="lazy">
+          <div class="team-card__socials">
+            <a href="https://linkedin.com/company/mimifua" aria-label="{{ member.name }} on LinkedIn" target="_blank" rel="noreferrer">{{ icon("linkedin", "h-4 w-4") }}</a>
+            <a href="https://instagram.com/mimifua" aria-label="{{ member.name }} on Instagram" target="_blank" rel="noreferrer">{{ icon("instagram", "h-4 w-4") }}</a>
+          </div>
+        </div>
+        <div class="team-card__body">
+          <h3>{{ member.name }}</h3>
+          <span>{{ member.role }}</span>
+          <p>{{ member.bio }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include "partials/stats.html" %}
+{% include "partials/cta.html" %}
+{% endblock %}

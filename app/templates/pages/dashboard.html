@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block body_class %}page-dashboard{% endblock %}
+
+{% block content %}
+<section class="dashboard">
+  <div class="dashboard__bubbles" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="container">
+    <header class="dashboard__header" data-reveal>
+      <div>
+        <span class="eyebrow">{{ icon("sparkles", "h-4 w-4") }} Your laundry HQ</span>
+        <h1>{{ greeting }}, {{ first_name }}.</h1>
+        <p>Here is what is in the wash, what is on the way, and what is next.</p>
+      </div>
+      <div class="dashboard__header-actions">
+        <a href="/contact-us" class="btn btn--primary">Book a pickup {{ icon("arrow-right", "h-4 w-4") }}</a>
+        <form action="/auth/signout" method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button type="submit" class="btn btn--ghost">Sign out {{ icon("logout", "h-4 w-4") }}</button>
+        </form>
+      </div>
+    </header>
+
+    <div class="dashboard__grid">
+      <div class="dashboard__main">
+        <article class="next-pickup" data-reveal>
+          <div class="next-pickup__top">
+            <span class="next-pickup__badge">{{ icon("calendar", "h-4 w-4") }} Next pickup</span>
+            <span class="next-pickup__live"><span></span> Confirmed</span>
+          </div>
+          <div class="next-pickup__body">
+            <div>
+              <h2>{{ next_pickup }}</h2>
+              <p>4:00 – 6:00pm · 14 Riverside Drive, Westlands</p>
+            </div>
+            <div class="next-pickup__rider">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80" alt="" width="44" height="44" loading="lazy">
+              <div><strong>Kevin</strong><span>Your pickup rider</span></div>
+            </div>
+          </div>
+          <div class="next-pickup__actions">
+            <a href="/contact-us" class="btn btn--outline btn--sm">Reschedule</a>
+            <a href="{{ contact.whatsapp }}" class="btn btn--ghost btn--sm" target="_blank" rel="noreferrer">{{ icon("whatsapp", "h-4 w-4") }} Message Kevin</a>
+          </div>
+        </article>
+
+        <div class="dashboard-stats">
+          {% for stat in stats %}
+          <article class="dashboard-stat" data-reveal data-reveal-delay="{{ loop.index0 * 60 }}">
+            <span class="dashboard-stat__icon">{{ icon(stat.icon, "h-5 w-5") }}</span>
+            <div><strong>{{ stat.value }}</strong><span>{{ stat.label }}</span></div>
+          </article>
+          {% endfor %}
+        </div>
+
+        <section class="dashboard-orders" aria-labelledby="active-orders-title" data-reveal>
+          <div class="dashboard-section-head">
+            <div>
+              <h2 id="active-orders-title">Active orders</h2>
+              <p>Live updates from our washing floor.</p>
+            </div>
+            <span class="dashboard-section-head__count">{{ orders | length }} orders</span>
+          </div>
+
+          <div class="order-list">
+            {% for order in orders %}
+            <article class="order-card">
+              <div class="order-card__head">
+                <div class="order-card__identity">
+                  <span class="order-card__icon">{{ icon("basket", "h-5 w-5") }}</span>
+                  <div>
+                    <div class="order-card__title-row">
+                      <h3>{{ order.service }}</h3>
+                      <span class="status status--{{ order.status_key }}">
+                        {% if order.status_key == "done" %}{{ icon("check", "h-3.5 w-3.5") }}{% endif %}
+                        {{ order.status }}
+                      </span>
+                    </div>
+                    <p>{{ order.detail }}</p>
+                  </div>
+                </div>
+                <span class="order-card__ref">{{ order.reference }}</span>
+              </div>
+
+              {% set progress = {"out": 3, "ready": 3, "done": 4}.get(order.status_key, 1) %}
+              {% set step_labels = ["Collected", "Washed", "Ready", "Delivered"] %}
+              <ol class="order-steps" aria-label="Order progress">
+                {% for step in step_labels %}
+                <li class="order-step{% if loop.index <= progress %} is-complete{% endif %}{% if loop.index == progress and order.status_key != 'done' %} is-current{% endif %}">
+                  <span class="order-step__dot">{% if loop.index <= progress %}{{ icon("check", "h-3 w-3") }}{% endif %}</span>
+                  <span>{{ step }}</span>
+                </li>
+                {% endfor %}
+              </ol>
+
+              <div class="order-card__actions">
+                <a href="{{ contact.whatsapp }}" class="link-arrow" target="_blank" rel="noreferrer">Track order {{ icon("arrow-right", "h-4 w-4") }}</a>
+                <a href="/contact-us" class="link-arrow">Need help? {{ icon("info", "h-4 w-4") }}</a>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+        </section>
+
+        <section class="dashboard-history" data-reveal>
+          <div class="dashboard-section-head">
+            <div><h2>Recent activity</h2><p>A little trip down the laundry line.</p></div>
+            <a href="/our-services" class="link-arrow">Order again {{ icon("arrow-right", "h-4 w-4") }}</a>
+          </div>
+          <div class="activity-list">
+            <div class="activity"><span class="activity__dot activity__dot--mint">{{ icon("check", "h-4 w-4") }}</span><div><strong>Wash &amp; Fold · MF-2012</strong><p>Delivered on 2 November</p></div><span class="activity__meta">8.4 kg</span></div>
+            <div class="activity"><span class="activity__dot activity__dot--sun">{{ icon("star", "h-4 w-4") }}</span><div><strong>Club saving applied</strong><p>25% off your November washes</p></div><span class="activity__meta">−KSh 1,400</span></div>
+            <div class="activity"><span class="activity__dot">{{ icon("heart", "h-4 w-4") }}</span><div><strong>Stain rescue · dry cleaning</strong><p>Silk dress restored on 18 October</p></div><span class="activity__meta">1 item</span></div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="dashboard__aside">
+        <article class="club-card" data-reveal data-reveal-delay="80">
+          <div class="club-card__top">
+            <span class="club-card__eyebrow">{{ icon("sparkles", "h-4 w-4") }} MimiFua Club</span>
+            <span class="club-card__tag">Active</span>
+          </div>
+          <p class="club-card__amount"><strong>{{ club_used }}kg</strong><span>/ {{ club_total }}kg this month</span></p>
+          <div class="club-progress" role="progressbar" aria-valuenow="{{ club_used }}" aria-valuemin="0" aria-valuemax="{{ club_total }}" aria-label="Monthly club usage">
+            <span style="width: {{ (club_used / club_total * 100) | round }}%"></span>
+          </div>
+          <p class="club-card__note">{{ club_total - club_used }}kg left · resets in 9 days</p>
+          <a href="/our-services#pricing" class="btn btn--sun btn--block">Top up my plan {{ icon("arrow-right", "h-4 w-4") }}</a>
+        </article>
+
+        <article class="quick-actions" data-reveal data-reveal-delay="140">
+          <h2>Quick actions</h2>
+          <a href="/contact-us"><span>{{ icon("truck", "h-5 w-5") }}</span><div><strong>Book a pickup</strong><small>Pick a slot for this week</small></div>{{ icon("chevron-right", "h-4 w-4") }}</a>
+          <a href="/our-services"><span>{{ icon("basket", "h-5 w-5") }}</span><div><strong>Reorder a wash</strong><small>Same service, same preferences</small></div>{{ icon("chevron-right", "h-4 w-4") }}</a>
+          <a href="/contact-us"><span>{{ icon("heart", "h-5 w-5") }}</span><div><strong>Invite a friend</strong><small>You both get KSh 300 off</small></div>{{ icon("chevron-right", "h-4 w-4") }}</a>
+          <a href="/faqs"><span>{{ icon("info", "h-5 w-5") }}</span><div><strong>Help centre</strong><small>Prices, pickup zones and care tips</small></div>{{ icon("chevron-right", "h-4 w-4") }}</a>
+        </article>
+
+        <article class="profile-card" data-reveal data-reveal-delay="200">
+          <div class="profile-card__avatar">{{ user.name[0] | upper }}</div>
+          <div class="profile-card__details">
+            <strong>{{ user.name }}</strong>
+            <span>{{ user.email }}</span>
+            <small>Member since 2023</small>
+          </div>
+          <a href="/auth/forgot-password" class="profile-card__link" aria-label="Reset your password">{{ icon("lock", "h-4 w-4") }}</a>
+        </article>
+
+        <article class="support-card" data-reveal data-reveal-delay="260">
+          <span class="support-card__icon">{{ icon("whatsapp", "h-6 w-6") }}</span>
+          <h2>We are here.</h2>
+          <p>Questions about an order? Our team replies in minutes during opening hours.</p>
+          <a href="{{ contact.whatsapp }}" class="btn btn--primary btn--block" target="_blank" rel="noreferrer">Chat with us {{ icon("arrow-right", "h-4 w-4") }}</a>
+          <a href="{{ contact.phone_href }}" class="support-card__phone">{{ icon("phone", "h-4 w-4") }} {{ contact.phone }}</a>
+        </article>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

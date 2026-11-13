@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block body_class %}page-error{% endblock %}
+
+{% block content %}
+<section class="error-page">
+  <div class="error-page__bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="container error-page__grid">
+    <div class="error-page__copy" data-reveal>
+      <span class="eyebrow">{{ icon("washing-machine", "h-4 w-4", 1.7) }} Error 404</span>
+      <p class="error-page__code">4<span>0</span>4</p>
+      <h1>This page is in the spin cycle.</h1>
+      <p>
+        We looked in every basket, behind the dryer and under the ironing board.
+        The page you wanted is not here — but your fresh laundry still is.
+      </p>
+      <div class="error-page__actions">
+        <a href="/" class="btn btn--primary btn--lg">Back to home {{ icon("arrow-right", "h-4 w-4") }}</a>
+        <a href="/contact-us" class="btn btn--ghost btn--lg">Tell us what happened</a>
+      </div>
+      <div class="error-page__links">
+        <span>Popular spots:</span>
+        <a href="/our-services">Services</a>
+        <a href="/faqs">FAQs</a>
+        <a href="/auth/signin">Sign in</a>
+      </div>
+    </div>
+
+    <div class="error-visual" data-reveal data-reveal-delay="100" aria-hidden="true">
+      <div class="error-machine">
+        <div class="error-machine__panel">
+          <span></span><span></span><span></span>
+          <div class="error-machine__dial"></div>
+        </div>
+        <div class="error-machine__door">
+          <div class="error-machine__drum">
+            <span class="error-sock error-sock--one"></span>
+            <span class="error-sock error-sock--two"></span>
+            <span class="error-bubble"></span>
+            <span class="error-bubble error-bubble--two"></span>
+          </div>
+        </div>
+        <div class="error-machine__base">
+          <span>MimiFua</span>
+          <span class="error-machine__lights"><i></i><i></i><i></i></span>
+        </div>
+      </div>
+      <span class="error-visual__tag">lost sock dept.</span>
+      <span class="error-visual__note">{{ icon("sparkles", "h-4 w-4") }} We will find it eventually</span>
+    </div>
+  </div>
+</section>
+{% endblock %}

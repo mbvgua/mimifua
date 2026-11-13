@@ -1,0 +1,152 @@
+// FAQ page: search tools, two-column layout and the help sidebar.
+
+.faq-page {
+  background: $cream;
+
+  &__tools {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: clamp(1.5rem, 3.5vw, 2.25rem);
+    padding: 0.85rem;
+    border: 1px solid $border;
+    border-radius: $radius-lg;
+    background: rgba($white, 0.72);
+    box-shadow: $shadow-sm;
+    backdrop-filter: blur(8px);
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    gap: clamp(1.5rem, 4vw, 2.75rem);
+    align-items: start;
+  }
+}
+
+.faq-help {
+  display: grid;
+  gap: 1rem;
+  position: sticky;
+  top: 6.5rem;
+
+  &__card {
+    padding: 1.5rem;
+    border-radius: $radius-xl;
+    background:
+      radial-gradient(circle at 90% 0%, rgba($brand-400, 0.3), transparent 36%),
+      linear-gradient(160deg, $navy-900, $navy-800);
+    color: rgba($white, 0.72);
+    box-shadow: $shadow-soft;
+
+    h2 {
+      margin-top: 0.8rem;
+      color: $white;
+      font-size: 1.55rem;
+    }
+
+    p {
+      margin-block: 0.5rem 1.1rem;
+      color: rgba($white, 0.66);
+      font-size: 0.86rem;
+      line-height: 1.65;
+    }
+
+    .btn + .btn {
+      margin-top: 0.55rem;
+    }
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    border-radius: $radius-md;
+    background: rgba($sun-400, 0.16);
+    color: $sun-300;
+  }
+
+  &__details {
+    display: grid;
+    gap: 0.45rem;
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba($white, 0.12);
+
+    a,
+    p {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 0;
+      color: rgba($white, 0.62);
+      font-size: 0.76rem;
+      transition: color 0.2s $ease;
+    }
+
+    a:hover {
+      color: $white;
+    }
+
+    svg {
+      flex: none;
+      color: $brand-300;
+    }
+  }
+
+  &__tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.95rem 1rem;
+    border: 1px dashed rgba($sun-500, 0.5);
+    border-radius: $radius-md;
+    background: rgba($sun-300, 0.22);
+
+    > span {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: $radius-pill;
+      background: $sun-400;
+      color: $navy-950;
+    }
+
+    p {
+      color: $navy-800;
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
+  }
+}
+
+@include below(980px) {
+  .faq-page {
+    &__tools {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &__layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .faq-help {
+    position: static;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@include below(640px) {
+  .faq-help {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-page__tools {
+    padding: 0.7rem;
+  }
+}

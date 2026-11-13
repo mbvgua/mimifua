@@ -1,0 +1,343 @@
+// Contact page: quick channels, booking form, details, map and pickup zones.
+
+.contact-quick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  max-width: 27rem;
+  margin-top: 1.6rem;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.75rem 0.85rem;
+    border: 1px solid $border;
+    border-radius: $radius-md;
+    background: rgba($white, 0.78);
+    transition: border-color 0.3s $ease, transform 0.3s $ease, background-color 0.3s $ease;
+
+    &:hover {
+      border-color: rgba($brand-500, 0.4);
+      background: $white;
+      transform: translateY(-2px);
+    }
+
+    > span {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: $radius-sm;
+      background: rgba($mint-300, 0.32);
+      color: $mint-700;
+    }
+
+    strong,
+    small {
+      display: block;
+      line-height: 1.35;
+    }
+
+    strong {
+      color: $navy-900;
+      font-size: 0.78rem;
+    }
+
+    small {
+      color: $muted;
+      font-size: 0.66rem;
+    }
+  }
+}
+
+.contact-card {
+  @include card($radius-xl);
+  padding: clamp(1.35rem, 3vw, 2rem);
+  box-shadow: $shadow-lift;
+
+  &__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid $border;
+
+    h2 {
+      font-size: 1.45rem;
+    }
+
+    p {
+      margin-top: 0.25rem;
+      font-size: 0.78rem;
+    }
+  }
+
+  &__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.7rem;
+    height: 2.7rem;
+    border-radius: $radius-md;
+    background: $brand-50;
+    color: $brand-700;
+  }
+}
+
+.contact-plan {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid rgba($sun-500, 0.4);
+  border-radius: $radius-sm;
+  background: rgba($sun-300, 0.2);
+
+  svg {
+    flex: none;
+    margin-top: 0.1rem;
+    color: $sun-600;
+  }
+
+  p {
+    color: $navy-800;
+    font-size: 0.78rem;
+    line-height: 1.55;
+  }
+}
+
+.contact-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.2rem;
+
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid $border;
+
+    p {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: $muted;
+      font-size: 0.74rem;
+
+      svg {
+        color: $success;
+      }
+    }
+  }
+}
+
+.contact-details {
+  background:
+    radial-gradient(circle at 88% 4%, rgba($brand-200, 0.35), transparent 24%),
+    $cream-deep;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+.contact-info {
+  @include card($radius-lg);
+  padding: 1.25rem;
+  transition: transform 0.35s $ease, box-shadow 0.35s $ease;
+
+  &:hover {
+    box-shadow: $shadow-soft;
+    transform: translateY(-3px);
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 0.8rem;
+    border-radius: $radius-sm;
+    background: $brand-50;
+    color: $brand-700;
+
+    &--sun {
+      background: rgba($sun-300, 0.45);
+      color: $sun-700;
+    }
+
+    &--mint {
+      background: rgba($mint-300, 0.4);
+      color: $mint-700;
+    }
+
+    &--ink {
+      background: rgba($navy-900, 0.08);
+      color: $navy-900;
+    }
+  }
+
+  h2 {
+    font-size: 1.1rem;
+  }
+
+  p {
+    margin-top: 0.35rem;
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.7rem;
+    color: $brand-700;
+    font-size: 0.76rem;
+    font-weight: 700;
+    transition: gap 0.25s $ease;
+
+    &:hover {
+      gap: 0.5rem;
+    }
+  }
+}
+
+.contact-map {
+  position: relative;
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  overflow: hidden;
+  border: 6px solid $white;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-soft;
+
+  iframe {
+    width: 100%;
+    height: clamp(16rem, 40vw, 26rem);
+    background: $brand-100;
+    filter: saturate(0.9);
+  }
+
+  &__card {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    max-width: min(20rem, calc(100% - 2rem));
+    padding: 0.8rem 1rem;
+    border: 1px solid $border;
+    border-radius: $radius-md;
+    background: rgba($white, 0.94);
+    box-shadow: $shadow-soft;
+    backdrop-filter: blur(6px);
+
+    > span {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: $radius-pill;
+      background: $brand-50;
+      color: $brand-700;
+    }
+
+    strong {
+      display: block;
+      font-size: 0.82rem;
+    }
+
+    p {
+      margin-top: 0.15rem;
+      font-size: 0.72rem;
+      line-height: 1.45;
+    }
+  }
+}
+
+.contact-areas {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(1.25rem, 4vw, 2.5rem);
+  align-items: center;
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  padding: clamp(1.4rem, 3.5vw, 2.2rem);
+  border: 1px solid $border;
+  border-radius: $radius-xl;
+  background: rgba($white, 0.7);
+
+  h2 {
+    margin-top: 0.7rem;
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  li {
+    padding: 0.38rem 0.7rem;
+    border-radius: $radius-pill;
+    background: $white;
+    color: $navy-800;
+    font-size: 0.74rem;
+    font-weight: 600;
+    box-shadow: $shadow-sm;
+  }
+
+  &__note {
+    grid-column: 1 / -1;
+    padding-top: 0.85rem;
+    border-top: 1px dashed $border-strong;
+    color: $muted;
+    font-size: 0.78rem;
+  }
+}
+
+@include below(1080px) {
+  .contact-details__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@include below(900px) {
+  .contact-areas {
+    grid-template-columns: 1fr;
+  }
+}
+
+@include below(640px) {
+  .contact-details__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-quick {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form__footer {
+    .btn {
+      width: 100%;
+    }
+  }
+
+  .contact-map__card {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    max-width: none;
+  }
+}

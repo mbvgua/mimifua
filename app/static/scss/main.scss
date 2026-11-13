@@ -1,0 +1,34 @@
+/*
+To compile this file, ensure you have a installed a global Sass binary:
+    $ sass static/scss/main.scss static/css/main.css --no-source-map --style=expanded
+To actively monitor it while making changes:
+    $ sass static/scss/main.scss static/css/main.css --no-source-map --style=expanded --watch
+
+Modules are imported so page-level styles stay small and easy to find.
+*/
+
+@import "abstracts/variables";
+@import "abstracts/mixins";
+
+@import "base/reset";
+@import "base/typography";
+@import "base/utilities";
+@import "base/animations";
+
+@import "components/buttons";
+@import "components/forms";
+@import "components/navbar";
+@import "components/footer";
+@import "components/carousel";
+@import "components/faq";
+@import "components/page-hero";
+@import "components/bands";
+
+@import "pages/home";
+@import "pages/about";
+@import "pages/services";
+@import "pages/faqs";
+@import "pages/contact";
+@import "pages/auth";
+@import "pages/dashboard";
+@import "pages/error";

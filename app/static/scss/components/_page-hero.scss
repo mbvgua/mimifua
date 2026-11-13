@@ -1,0 +1,238 @@
+// Shared interior-page hero. Home uses its own larger hero.
+
+.page-hero {
+  @include textured-bg;
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3rem, 7vw, 5.5rem) clamp(3rem, 6vw, 4.75rem);
+  background-color: $brand-50;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba($brand-600, 0.2), transparent);
+  }
+
+  &__bubbles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    span {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba($brand-500, 0.18);
+      background: rgba($white, 0.4);
+
+      &:nth-child(1) {
+        top: 12%;
+        left: 4%;
+        width: 4.5rem;
+        height: 4.5rem;
+        animation: float 8s $ease infinite;
+      }
+
+      &:nth-child(2) {
+        top: 62%;
+        left: 12%;
+        width: 2rem;
+        height: 2rem;
+        background: rgba($sun-300, 0.5);
+        animation: float 6s $ease infinite 1s;
+      }
+
+      &:nth-child(3) {
+        top: 18%;
+        right: 6%;
+        width: 6rem;
+        height: 6rem;
+        animation: float 9s $ease infinite 0.5s;
+      }
+
+      &:nth-child(4) {
+        right: 20%;
+        bottom: 8%;
+        width: 2.5rem;
+        height: 2.5rem;
+        background: rgba($mint-300, 0.5);
+        animation: float 7s $ease infinite 1.5s;
+      }
+    }
+  }
+
+  &__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.02fr 0.98fr;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  &__center {
+    position: relative;
+    max-width: 52rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  &__title {
+    margin-top: 0.95rem;
+    text-wrap: balance;
+
+    &--wide {
+      font-size: clamp(2.6rem, 6vw, 4.6rem);
+    }
+  }
+
+  &__body {
+    max-width: 35rem;
+    margin-top: 1.1rem;
+    font-size: clamp(0.98rem, 1.6vw, 1.08rem);
+    line-height: 1.75;
+
+    &--center {
+      margin-inline: auto;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: 1.6rem;
+  }
+
+  &__fineprint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 1.4rem;
+    color: $muted;
+    font-size: 0.8rem;
+    font-weight: 600;
+
+    svg {
+      color: $brand-600;
+    }
+  }
+
+  &__collage {
+    position: relative;
+    min-height: 28rem;
+  }
+
+  &__collage-main {
+    width: 82%;
+    margin-left: auto;
+    overflow: hidden;
+    border: 6px solid $white;
+    border-radius: 2.5rem 1rem 2.5rem 1rem;
+    box-shadow: $shadow-lift;
+    transform: rotate(1.5deg);
+
+    img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 5 / 6;
+      object-fit: cover;
+    }
+  }
+
+  &__collage-small {
+    position: absolute;
+    left: 0;
+    bottom: 6%;
+    width: 45%;
+    overflow: hidden;
+    border: 5px solid $white;
+    border-radius: 1rem 2.2rem 1rem 2.2rem;
+    box-shadow: $shadow-soft;
+    transform: rotate(-3deg);
+
+    img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+  }
+
+  &__badge {
+    position: absolute;
+    top: 4%;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid $border;
+    border-radius: $radius-md;
+    background: $white;
+    box-shadow: $shadow-soft;
+    animation: bob 6s $ease infinite;
+
+    &-icon {
+      display: grid;
+      place-items: center;
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: $radius-sm;
+      background: $brand-50;
+      color: $brand-700;
+    }
+
+    strong,
+    span {
+      display: block;
+      line-height: 1.3;
+    }
+
+    strong {
+      font-size: 0.82rem;
+    }
+
+    span {
+      color: $muted;
+      font-size: 0.7rem;
+    }
+  }
+}
+
+@include below(900px) {
+  .page-hero {
+    padding-block: clamp(2.5rem, 8vw, 4rem);
+
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+
+    &__collage {
+      max-width: 30rem;
+      min-height: 24rem;
+      margin-inline: auto;
+    }
+  }
+}
+
+@include below(560px) {
+  .page-hero__actions {
+    .btn {
+      width: 100%;
+    }
+
+    .btn--text {
+      width: auto;
+      justify-content: flex-start;
+    }
+  }
+
+  .page-hero__collage-main {
+    width: 88%;
+  }
+
+  .page-hero__collage-small {
+    width: 48%;
+  }
+}

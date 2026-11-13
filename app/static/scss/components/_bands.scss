@@ -1,0 +1,193 @@
+// Shared full-width bands: stats and the closing call to action.
+
+.stats-band {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2.75rem, 6vw, 4.25rem);
+  background:
+    radial-gradient(circle at 8% 20%, rgba($brand-500, 0.22), transparent 30%),
+    radial-gradient(circle at 90% 80%, rgba($sun-400, 0.1), transparent 28%),
+    linear-gradient(120deg, $navy-950, $navy-800);
+
+  &__bubbles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    span {
+      position: absolute;
+      border: 1px solid rgba($white, 0.1);
+      border-radius: 50%;
+
+      &:nth-child(1) {
+        top: -3rem;
+        left: 6%;
+        width: 9rem;
+        height: 9rem;
+      }
+
+      &:nth-child(2) {
+        right: 10%;
+        bottom: -4rem;
+        width: 12rem;
+        height: 12rem;
+      }
+
+      &:nth-child(3) {
+        top: 20%;
+        right: 32%;
+        width: 2.5rem;
+        height: 2.5rem;
+        background: rgba($sun-400, 0.16);
+        border-color: transparent;
+      }
+    }
+  }
+
+  &__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.5rem, 4vw, 3rem);
+    text-align: center;
+  }
+}
+
+.stat {
+  &__value {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.1rem;
+    color: $white;
+    font-family: $font-display;
+    font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+
+    span:last-child {
+      color: $brand-300;
+      font-size: 0.6em;
+      font-style: italic;
+    }
+  }
+
+  &__label {
+    margin-top: 0.55rem;
+    color: rgba($white, 0.58);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+}
+
+.cta-band {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3.25rem, 7vw, 5rem);
+  background:
+    radial-gradient(circle at 88% 18%, rgba($sun-400, 0.22), transparent 32%),
+    radial-gradient(circle at 6% 88%, rgba($brand-300, 0.2), transparent 34%),
+    linear-gradient(115deg, $brand-800, $brand-600 58%, $brand-700);
+  color: $white;
+
+  &__bubbles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    span {
+      position: absolute;
+      border: 1px solid rgba($white, 0.18);
+      border-radius: 50%;
+
+      &:nth-child(1) {
+        top: -2rem;
+        left: 4%;
+        width: 8rem;
+        height: 8rem;
+      }
+
+      &:nth-child(2) {
+        bottom: -3rem;
+        left: 32%;
+        width: 10rem;
+        height: 10rem;
+      }
+
+      &:nth-child(3) {
+        top: 12%;
+        right: 6%;
+        width: 3rem;
+        height: 3rem;
+        background: rgba($white, 0.08);
+      }
+
+      &:nth-child(4) {
+        right: 26%;
+        bottom: 10%;
+        width: 1.5rem;
+        height: 1.5rem;
+        background: rgba($sun-300, 0.4);
+        border-color: transparent;
+      }
+    }
+  }
+
+  &__inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(1.75rem, 5vw, 4rem);
+
+    h2 {
+      margin-top: 0.8rem;
+      color: $white;
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      text-wrap: balance;
+    }
+
+    p {
+      max-width: 34rem;
+      margin-top: 0.65rem;
+      color: rgba($white, 0.8);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    flex: none;
+  }
+}
+
+@include below(900px) {
+  .stats-band__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cta-band__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@include below(560px) {
+  .stats-band__grid {
+    gap: 1.75rem 1rem;
+  }
+
+  .cta-band__actions {
+    width: 100%;
+
+    .btn {
+      width: 100%;
+    }
+  }
+}

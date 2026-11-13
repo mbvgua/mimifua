@@ -1,0 +1,80 @@
+// Brand tokens. Sass variables power the modules; CSS custom properties are
+// available at runtime and make page-level theming easy later.
+
+$brand-50: #eefaff;
+$brand-100: #d7f3ff;
+$brand-200: #b7ebff;
+$brand-300: #84dfff;
+$brand-400: #49caff;
+$brand-500: #1eb0f5;
+$brand-600: #0790d4;
+$brand-700: #0773ab;
+$brand-800: #0c608d;
+$brand-900: #104f74;
+$brand-950: #0a334d;
+
+$navy-800: #0b2a42;
+$navy-900: #072135;
+$navy-950: #041625;
+
+$sun-300: #ffe08a;
+$sun-400: #ffcf4d;
+$sun-500: #ffbd1f;
+$mint-200: #c8f5ea;
+$mint-300: #9be9da;
+$mint-400: #69d7c5;
+
+$cream: #fdf8f1;
+$cream-deep: #f7efe3;
+$white: #ffffff;
+$ink: #16324a;
+$muted: #5f7386;
+$muted-light: #8a9baa;
+$danger: #d64545;
+$danger-deep: #b62828;
+$success: #178f68;
+$sun-600: #c28900;
+$sun-700: #ae7b00;
+$sun-800: #9e7000;
+$mint-600: #258c7b;
+$mint-700: #238474;
+$mint-800: #217c6d;
+
+$border: rgba(11, 42, 66, 0.1);
+$border-strong: rgba(11, 42, 66, 0.16);
+
+$font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+$font-display: "Fraunces", ui-serif, Georgia, serif;
+
+$radius-xs: 0.65rem;
+$radius-sm: 0.9rem;
+$radius-md: 1.25rem;
+$radius-lg: 1.75rem;
+$radius-xl: 2.25rem;
+$radius-pill: 999px;
+
+$shadow-sm: 0 8px 24px -16px rgba(7, 60, 94, 0.35);
+$shadow-soft: 0 24px 60px -28px rgba(7, 60, 94, 0.35);
+$shadow-lift: 0 34px 80px -32px rgba(7, 60, 94, 0.45);
+
+$container-max: 1240px;
+$gutter: clamp(1.25rem, 4vw, 3rem);
+$ease: cubic-bezier(0.22, 1, 0.36, 1);
+$ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+:root {
+  --brand: #{$brand-600};
+  --brand-deep: #{$brand-800};
+  --brand-soft: #{$brand-100};
+  --navy: #{$navy-900};
+  --ink: #{$ink};
+  --muted: #{$muted};
+  --sun: #{$sun-400};
+  --mint: #{$mint-300};
+  --cream: #{$cream};
+  --border: #{$border};
+  --font-display: #{$font-display};
+  --font-sans: #{$font-sans};
+  --shadow-soft: #{$shadow-soft};
+  --ease: #{$ease};
+}

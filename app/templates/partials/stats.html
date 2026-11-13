@@ -1,0 +1,13 @@
+<section class="stats-band" aria-label="MimiFua in numbers">
+  <div class="stats-band__bubbles" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="container stats-band__grid">
+    {% for stat in stats %}
+    <div class="stat" data-reveal data-reveal-delay="{{ loop.index0 * 80 }}">
+      <p class="stat__value">
+        <span data-count-to="{{ stat.value }}" data-decimals="{{ stat.decimals | default(0) }}">0</span><span>{{ stat.suffix }}</span>
+      </p>
+      <p class="stat__label">{{ stat.label }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>

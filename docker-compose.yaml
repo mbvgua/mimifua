@@ -1,5 +1,17 @@
 services:
-  frontend:
-    image: mbvgua/mimifua-frontend
+  web:
+    build: .
+    container_name: mimifua_web
     restart: unless-stopped
-    container_name: mimifua_frontend
+    ports:
+      - "8000:8000"
+    environment:
+      ENVIRONMENT: production
+      SECURE_COOKIES: "false"
+      SECRET_KEY: ${SECRET_KEY:-change-me-before-deploying}
+      DATABASE_PATH: /app/data/mimifua.db
+    volumes:
+      - mimifua_data:/app/data
+
+volumes:
+  mimifua_data:

@@ -1,0 +1,236 @@
+// FAQ accordion, search field and category pills (used on home, services and faqs).
+
+.faq-list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.faq-item {
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  background: $white;
+  box-shadow: $shadow-sm;
+  transition: border-color 0.3s $ease, box-shadow 0.3s $ease;
+
+  &[open] {
+    border-color: rgba($brand-500, 0.4);
+    box-shadow: $shadow-soft;
+  }
+
+  &.is-hidden {
+    display: none;
+  }
+
+  &__summary {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1rem 1.15rem;
+    cursor: pointer;
+    transition: background-color 0.3s $ease;
+
+    &:hover {
+      background: rgba($brand-50, 0.55);
+    }
+  }
+
+  &[open] &__summary {
+    background: rgba($brand-50, 0.55);
+  }
+
+  &__number {
+    flex: none;
+    color: $brand-600;
+    font-family: $font-display;
+    font-size: 0.9rem;
+    font-style: italic;
+    font-weight: 600;
+  }
+
+  &__question {
+    flex: 1;
+    color: $navy-900;
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  &__toggle {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: $radius-pill;
+    background: $brand-50;
+    color: $brand-700;
+    transition:
+      transform 0.35s $ease,
+      background-color 0.3s $ease,
+      color 0.3s $ease;
+  }
+
+  &[open] &__toggle {
+    background: $brand-600;
+    color: $white;
+    transform: rotate(180deg);
+  }
+
+  &__answer {
+    padding: 0 1.15rem 1.2rem;
+    animation: pop 0.3s $ease both;
+
+    p {
+      color: $muted;
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+  }
+
+  &__tag {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    padding: 0.22rem 0.6rem;
+    border-radius: $radius-pill;
+    background: $cream-deep;
+    color: $brand-800;
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  &:has(&__number) &__answer {
+    padding-left: 3.35rem;
+  }
+}
+
+.faq-search {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+
+  input {
+    width: 100%;
+    padding: 0.85rem 3.1rem 0.85rem 2.7rem;
+    border: 1.5px solid $border-strong;
+    border-radius: $radius-pill;
+    background: $white;
+    font-size: 0.9rem;
+    transition: border-color 0.25s $ease, box-shadow 0.25s $ease;
+
+    &:focus {
+      outline: none;
+      border-color: $brand-500;
+      box-shadow: 0 0 0 4px rgba($brand-500, 0.14);
+    }
+
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+  }
+
+  &__icon {
+    position: absolute;
+    top: 50%;
+    left: 1rem;
+    display: grid;
+    place-items: center;
+    color: $muted-light;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  &__clear {
+    position: absolute;
+    top: 50%;
+    right: 0.55rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    border-radius: $radius-pill;
+    background: $cream-deep;
+    color: $muted;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: opacity 0.2s $ease, background-color 0.2s $ease;
+
+    &:hover {
+      background: rgba($danger, 0.1);
+      color: $danger;
+    }
+
+    .faq-search.has-value & {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+}
+
+.faq-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.faq-filter {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid $border-strong;
+  border-radius: $radius-pill;
+  background: $white;
+  color: $muted;
+  font-size: 0.76rem;
+  font-weight: 700;
+  transition:
+    background-color 0.25s $ease,
+    border-color 0.25s $ease,
+    color 0.25s $ease,
+    transform 0.25s $ease;
+
+  &:hover {
+    border-color: rgba($brand-500, 0.45);
+    color: $brand-700;
+  }
+
+  &.is-active {
+    border-color: $brand-600;
+    background: $brand-600;
+    color: $white;
+  }
+}
+
+.faq-empty {
+  padding: clamp(2rem, 5vw, 3rem);
+  border: 1px dashed $border-strong;
+  border-radius: $radius-lg;
+  background: rgba($white, 0.6);
+  text-align: center;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin: 0 auto 0.9rem;
+    border-radius: $radius-pill;
+    background: $brand-50;
+    color: $brand-600;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  p {
+    max-width: 26rem;
+    margin: 0.5rem auto 1.2rem;
+    font-size: 0.9rem;
+  }
+}

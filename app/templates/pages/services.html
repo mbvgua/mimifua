@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% from "partials/faq.html" import faq_list %}
+
+{% block body_class %}page-services{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero--services">
+  <div class="page-hero__bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="container page-hero__center" data-reveal>
+    <span class="eyebrow">{{ icon("basket", "h-4 w-4") }} Services &amp; pricing</span>
+    <h1 class="page-hero__title page-hero__title--wide">Clean clothes,<br><span class="highlight highlight--underline">minus the guesswork.</span></h1>
+    <p class="page-hero__body page-hero__body--center">
+      Clear prices, honest timelines and a careful process for every fabric.
+      Browse the full menu below — or tell us what you have and we will point
+      you in the right direction.
+    </p>
+    <div class="service-chips">
+      {% for service in services %}
+      <a href="#{{ service.slug }}" class="service-chip">{{ icon(service.icon, "h-4 w-4") }} {{ service.name }}</a>
+      {% endfor %}
+    </div>
+    <p class="page-hero__fineprint">{{ icon("truck", "h-4 w-4") }} Free pickup on orders over 5kg · Express available</p>
+  </div>
+</section>
+
+<section class="section service-menu">
+  <div class="container">
+    <div class="service-menu__list">
+      {% for service in services %}
+      <article class="service-detail{% if loop.index is even %} service-detail--flip{% endif %}" id="{{ service.slug }}" data-reveal>
+        <div class="service-detail__media">
+          <div class="carousel service-carousel" data-carousel data-autoplay="8000" aria-roledescription="carousel" aria-label="{{ service.name }} photos">
+            <div class="carousel__viewport">
+              {% for gallery_image in service.gallery %}
+              <div class="carousel__slide{% if loop.first %} is-active{% endif %}"
+                   data-slide
+                   role="group"
+                   aria-roledescription="slide"
+                   aria-label="{{ loop.index }} of {{ service.gallery | length }}"
+                   {% if not loop.first %}aria-hidden="true"{% endif %}>
+                <img src="{{ gallery_image }}" alt="{{ service.gallery_alt[loop.index0] }}" width="900" height="700" loading="lazy">
+              </div>
+              {% endfor %}
+            </div>
+
+            <button type="button" class="carousel__button carousel__button--overlay service-carousel__prev" data-carousel-prev aria-label="Previous {{ service.name }} photo">{{ icon("arrow-left", "h-4 w-4") }}</button>
+            <button type="button" class="carousel__button carousel__button--overlay service-carousel__next" data-carousel-next aria-label="Next {{ service.name }} photo">{{ icon("arrow-right", "h-4 w-4") }}</button>
+
+            <div class="service-carousel__footer">
+              <div class="carousel__dots carousel__dots--light" data-carousel-dots>
+                {% for gallery_image in service.gallery %}
+                <button type="button" class="carousel__dot{% if loop.first %} is-active{% endif %}" data-carousel-dot="{{ loop.index0 }}" aria-label="Show {{ service.name }} photo {{ loop.index }}"{% if loop.first %} aria-current="true"{% endif %}></button>
+                {% endfor %}
+              </div>
+              <p class="carousel__counter carousel__counter--light"><span data-carousel-current>1</span> / {{ service.gallery | length }}</p>
+            </div>
+            <div class="carousel__progress carousel__progress--overlay" aria-hidden="true"><span data-carousel-progress></span></div>
+          </div>
+          <span class="service-detail__chip">{{ icon("clock", "h-4 w-4") }} {{ service.turnaround }}</span>
+        </div>
+
+        <div class="service-detail__body">
+          <div class="service-detail__heading">
+            <span class="service-detail__icon">{{ icon(service.icon, "h-6 w-6") }}</span>
+            <div>
+              <span class="service-detail__eyebrow">{{ service.tagline }}</span>
+              <h2>{{ service.name }}</h2>
+            </div>
+          </div>
+          <p class="service-detail__description">{{ service.description }}</p>
+          <ul class="check-list check-list--grid">
+            {% for item in service.includes %}
+            <li>{{ icon("check", "h-4 w-4") }} {{ item }}</li>
+            {% endfor %}
+          </ul>
+          <div class="service-detail__footer">
+            <div class="service-detail__price">
+              <span>From</span>
+              <strong>{{ service.price }}</strong>
+            </div>
+            <a href="/contact-us?service={{ service.name | urlencode }}" class="btn btn--primary">
+              Book {{ service.name }} {{ icon("arrow-right", "h-4 w-4") }}
+            </a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section pricing" id="pricing">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="eyebrow">{{ icon("credit-card", "h-4 w-4") }} Simple pricing</span>
+      <h2 class="section-title">Fair prices. No surprise fees.</h2>
+      <p class="section-lead">Pay per wash or settle into a monthly rhythm. Cancel or pause whenever you need.</p>
+    </div>
+
+    <div class="pricing__grid">
+      {% for plan in plans %}
+      <article class="price-card{% if plan.featured %} price-card--featured{% endif %}" data-reveal data-reveal-delay="{{ loop.index0 * 100 }}">
+        {% if plan.featured %}<span class="price-card__badge">{{ icon("sparkles", "h-4 w-4") }} {{ plan.eyebrow }}</span>{% else %}<span class="price-card__eyebrow">{{ plan.eyebrow }}</span>{% endif %}
+        <h3>{{ plan.name }}</h3>
+        <p class="price-card__price">{{ plan.price }}<span>{{ plan.unit }}</span></p>
+        <p class="price-card__description">{{ plan.description }}</p>
+        <ul class="price-card__features">
+          {% for feature in plan.features %}
+          <li>{{ icon("check", "h-4 w-4") }} {{ feature }}</li>
+          {% endfor %}
+        </ul>
+        <a href="{{ plan.cta_href }}" class="btn {% if plan.featured %}btn--sun{% else %}btn--outline{% endif %} btn--block">{{ plan.cta }} {{ icon("arrow-right", "h-4 w-4") }}</a>
+      </article>
+      {% endfor %}
+    </div>
+
+    <p class="pricing__note">
+      {{ icon("info", "h-4 w-4") }}
+      All prices include detergent and standard folding. Dry cleaning and bulky items are quoted per item.
+    </p>
+  </div>
+</section>
+
+<section class="section addons">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{{ icon("plus", "h-4 w-4") }} Little extras</span>
+        <h2 class="section-title">Make it a little more yours.</h2>
+      </div>
+      <p class="section-lead">Add these when you book. We will confirm the final price before starting.</p>
+    </div>
+
+    <div class="addons__grid">
+      {% for addon in addons %}
+      <article class="addon-card" data-reveal data-reveal-delay="{{ loop.index0 * 70 }}">
+        <span class="addon-card__icon">{{ icon(addon.icon, "h-5 w-5") }}</span>
+        <div>
+          <div class="addon-card__top"><h3>{{ addon.name }}</h3><span>{{ addon.price }}</span></div>
+          <p>{{ addon.body }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section faq-preview faq-preview--services">
+  <div class="container faq-preview__grid">
+    <div class="faq-preview__intro" data-reveal>
+      <span class="eyebrow">{{ icon("info", "h-4 w-4") }} Before you book</span>
+      <h2 class="section-title">A few useful answers.</h2>
+      <p>Turnaround, payments and the delicate pieces. The full list lives on our FAQ page.</p>
+      <a href="/faqs" class="btn btn--outline">All questions {{ icon("arrow-right", "h-4 w-4") }}</a>
+    </div>
+    <div data-reveal data-reveal-delay="100">
+      {{ faq_list(faqs, numbered=false) }}
+    </div>
+  </div>
+</section>
+
+{% include "partials/cta.html" %}
+{% endblock %}

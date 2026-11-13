@@ -1,0 +1,423 @@
+// About page: founder story, values, timeline and team cards.
+
+.story {
+  &--page {
+    background: $white;
+  }
+
+  &__grid--page {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  &__copy {
+    p {
+      margin-top: 1rem;
+      font-size: 0.96rem;
+      line-height: 1.78;
+    }
+  }
+
+  &__signature {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 1.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid $border;
+
+    &-mark {
+      display: grid;
+      place-items: center;
+      width: 2.8rem;
+      height: 2.8rem;
+      border-radius: 50%;
+      background: linear-gradient(140deg, $brand-400, $brand-700);
+      color: $white;
+      font-family: $font-display;
+      font-size: 1.4rem;
+      font-style: italic;
+    }
+
+    strong,
+    span {
+      display: block;
+    }
+
+    strong {
+      font-size: 0.9rem;
+    }
+
+    span {
+      color: $muted;
+      font-size: 0.76rem;
+    }
+  }
+
+  &__visual--page {
+    position: relative;
+    padding: 0 0 2.5rem 1.5rem;
+
+    > img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border: 6px solid $cream;
+      border-radius: 2.5rem 1rem 2.5rem 1rem;
+      box-shadow: $shadow-lift;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: -1.25rem;
+      left: 0;
+      width: 55%;
+      height: 45%;
+      border-radius: $radius-xl;
+      background: rgba($sun-300, 0.45);
+      z-index: 0;
+    }
+  }
+
+  &__quote {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    width: min(19rem, 82%);
+    padding: 1.1rem 1.2rem;
+    border: 1px solid $border;
+    border-radius: $radius-md;
+    background: $white;
+    box-shadow: $shadow-soft;
+
+    svg {
+      color: rgba($brand-500, 0.65);
+    }
+
+    p {
+      margin-top: 0.35rem;
+      color: $navy-900;
+      font-family: $font-display;
+      font-size: 1rem;
+      line-height: 1.45;
+    }
+  }
+
+  &__since {
+    position: absolute;
+    top: 1.2rem;
+    left: 0;
+    z-index: 2;
+    padding: 0.4rem 0.75rem;
+    border-radius: $radius-pill;
+    background: $navy-950;
+    color: $sun-300;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transform: rotate(-4deg);
+  }
+}
+
+.values {
+  background:
+    radial-gradient(circle at 82% 12%, rgba($brand-200, 0.4), transparent 28%),
+    $cream-deep;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 3vw, 2rem);
+  }
+}
+
+.value-card {
+  @include card($radius-xl);
+  @include hover-lift;
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.6rem, 3vw, 2.2rem);
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 3.2rem;
+    height: 3.2rem;
+    margin-bottom: 1.15rem;
+    border-radius: 1.15rem;
+    background: $brand-50;
+    color: $brand-700;
+  }
+
+  h3 {
+    font-size: 1.4rem;
+  }
+
+  p {
+    margin-top: 0.55rem;
+    font-size: 0.9rem;
+    line-height: 1.72;
+  }
+
+  &__number {
+    position: absolute;
+    right: 1rem;
+    bottom: 0.4rem;
+    color: rgba($brand-600, 0.08);
+    font-family: $font-display;
+    font-size: 5rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+}
+
+.timeline {
+  background: $white;
+
+  &__list {
+    position: relative;
+    display: grid;
+    gap: 1.4rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 1rem;
+      bottom: 1rem;
+      left: calc(6.5rem + 1rem + 0.45rem);
+      width: 2px;
+      background: linear-gradient(180deg, $brand-300, rgba($brand-300, 0.1));
+    }
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: 6.5rem 2.5rem 1fr;
+    align-items: flex-start;
+    gap: 1rem;
+
+    &:hover .timeline__dot {
+      background: $brand-600;
+      box-shadow: 0 0 0 6px rgba($brand-500, 0.16);
+    }
+  }
+
+  &__year {
+    grid-column: 1;
+    grid-row: 1;
+    padding-top: 0.9rem;
+    color: $brand-700;
+    font-family: $font-display;
+    font-size: 1.5rem;
+    font-style: italic;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  &__dot {
+    position: relative;
+    z-index: 1;
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: start;
+    width: 0.9rem;
+    height: 0.9rem;
+    margin-top: 1.25rem;
+    border: 3px solid $white;
+    border-radius: 50%;
+    background: $brand-300;
+    box-shadow: 0 0 0 4px rgba($brand-500, 0.1);
+    transition: background-color 0.3s $ease, box-shadow 0.3s $ease;
+  }
+
+  &__content {
+    grid-column: 3;
+    grid-row: 1;
+    padding: 1rem 1.25rem;
+    border: 1px solid $border;
+    border-radius: $radius-md;
+    background: $cream;
+    transition: background-color 0.3s $ease, box-shadow 0.3s $ease;
+
+    &:hover {
+      background: $white;
+      box-shadow: $shadow-sm;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+    }
+
+    p {
+      margin-top: 0.35rem;
+      font-size: 0.88rem;
+      line-height: 1.68;
+    }
+  }
+}
+
+.team {
+  background: $cream-deep;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 2.4vw, 1.6rem);
+  }
+}
+
+.team-card {
+  @include card($radius-lg);
+  overflow: hidden;
+  transition: transform 0.4s $ease, box-shadow 0.4s $ease;
+
+  &:hover {
+    box-shadow: $shadow-lift;
+    transform: translateY(-5px);
+
+    .team-card__photo img {
+      transform: scale(1.05);
+    }
+
+    .team-card__socials {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  &__photo {
+    position: relative;
+    aspect-ratio: 4 / 4.4;
+    overflow: hidden;
+    background: $brand-100;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s $ease;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 55% 0 0;
+      background: linear-gradient(180deg, transparent, rgba($navy-950, 0.5));
+    }
+  }
+
+  &__socials {
+    position: absolute;
+    right: 0.65rem;
+    bottom: 0.65rem;
+    z-index: 1;
+    display: flex;
+    gap: 0.35rem;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.3s $ease, transform 0.3s $ease;
+
+    a {
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: rgba($white, 0.92);
+      color: $navy-900;
+      transition: background-color 0.2s $ease, color 0.2s $ease;
+
+      &:hover {
+        background: $sun-400;
+        color: $navy-950;
+      }
+    }
+  }
+
+  &__body {
+    padding: 1rem 1.1rem 1.15rem;
+
+    h3 {
+      font-size: 1.1rem;
+    }
+
+    > span {
+      color: $brand-700;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    p {
+      margin-top: 0.4rem;
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+  }
+}
+
+@include below(1080px) {
+  .team__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@include below(900px) {
+  .story__grid--page {
+    grid-template-columns: 1fr;
+  }
+
+  .story__visual--page {
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+
+  .values__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@include below(640px) {
+  .timeline {
+    &__list::before {
+      left: 0.42rem;
+    }
+
+    &__item {
+      grid-template-columns: 2.5rem 1fr;
+      gap: 0.75rem;
+    }
+
+    &__year {
+      grid-column: 2;
+      grid-row: 1;
+      padding-top: 0;
+      font-size: 1.15rem;
+      text-align: left;
+    }
+
+    &__dot {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      margin-top: 0.3rem;
+      margin-left: 0;
+    }
+
+    &__content {
+      grid-column: 2;
+      grid-row: 2;
+    }
+  }
+
+  .team__grid {
+    grid-template-columns: 1fr;
+  }
+}

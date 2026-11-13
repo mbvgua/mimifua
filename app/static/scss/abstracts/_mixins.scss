@@ -1,0 +1,57 @@
+@mixin container {
+  width: 100%;
+  max-width: $container-max;
+  margin-inline: auto;
+  padding-inline: $gutter;
+}
+
+@mixin section-padding {
+  padding-block: clamp(4rem, 9vw, 7rem);
+}
+
+@mixin card($radius: $radius-lg) {
+  background: $white;
+  border: 1px solid $border;
+  border-radius: $radius;
+  box-shadow: $shadow-sm;
+}
+
+@mixin focus-ring($colour: $brand-500) {
+  outline: 3px solid rgba($colour, 0.45);
+  outline-offset: 3px;
+}
+
+@mixin hover-lift {
+  transition: transform 0.4s $ease, box-shadow 0.4s $ease, border-color 0.4s $ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: $shadow-lift;
+  }
+}
+
+@mixin below($width) {
+  @media (max-width: $width) {
+    @content;
+  }
+}
+
+@mixin above($width) {
+  @media (min-width: $width) {
+    @content;
+  }
+}
+
+@mixin clamp-lines($lines) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@mixin textured-bg {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba($brand-300, 0.18), transparent 26%),
+    radial-gradient(circle at 88% 8%, rgba($sun-300, 0.22), transparent 22%),
+    radial-gradient(circle at 72% 82%, rgba($mint-300, 0.18), transparent 28%);
+}

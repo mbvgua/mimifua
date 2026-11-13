@@ -1,0 +1,297 @@
+// Forms, validation feedback, newsletter input and flash messages.
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+
+  &__label-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+
+    a {
+      color: $brand-700;
+      font-size: 0.78rem;
+      font-weight: 700;
+
+      &:hover {
+        color: $brand-600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    }
+  }
+}
+
+.form-field > label,
+.form-field__label-row label {
+  color: $navy-900;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 0.82rem 1rem;
+  border: 1.5px solid $border-strong;
+  border-radius: $radius-sm;
+  background: rgba($white, 0.85);
+  color: $ink;
+  font-size: 0.92rem;
+  transition:
+    border-color 0.25s $ease,
+    box-shadow 0.25s $ease,
+    background-color 0.25s $ease;
+
+  &::placeholder {
+    color: $muted-light;
+  }
+
+  &:hover {
+    border-color: rgba($navy-900, 0.26);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $brand-500;
+    background: $white;
+    box-shadow: 0 0 0 4px rgba($brand-500, 0.14);
+  }
+
+  &.is-invalid {
+    border-color: rgba($danger, 0.7);
+    box-shadow: 0 0 0 3px rgba($danger, 0.1);
+  }
+}
+
+.form-field select {
+  appearance: none;
+  padding-right: 2.6rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f7386' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  background-size: 1.05rem;
+  cursor: pointer;
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 7.5rem;
+}
+
+.form-error {
+  color: $danger;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: $muted;
+  font-size: 0.82rem;
+  line-height: 1.5;
+
+  input {
+    flex: none;
+    width: 1.05rem;
+    height: 1.05rem;
+    margin-top: 0.15rem;
+    accent-color: $brand-600;
+  }
+
+  label {
+    cursor: pointer;
+  }
+}
+
+.form-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba($danger, 0.25);
+  border-radius: $radius-sm;
+  background: rgba($danger, 0.08);
+  color: $danger-deep;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.5;
+
+  svg {
+    flex: none;
+    margin-top: 0.05rem;
+  }
+}
+
+.password-field {
+  position: relative;
+
+  input {
+    padding-right: 3rem;
+  }
+
+  &__toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.45rem;
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: 0;
+    border-radius: $radius-pill;
+    background: transparent;
+    color: $muted;
+    transform: translateY(-50%);
+    transition: background-color 0.25s $ease, color 0.25s $ease;
+
+    &:hover {
+      background: $brand-50;
+      color: $brand-700;
+    }
+  }
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+  padding: 0.4rem;
+  border: 1px solid rgba($white, 0.16);
+  border-radius: $radius-pill;
+  background: rgba($white, 0.07);
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.55rem 0.9rem;
+    border: 0;
+    background: transparent;
+    color: $white;
+    font-size: 0.85rem;
+
+    &::placeholder {
+      color: rgba($white, 0.55);
+    }
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  @include below(420px) {
+    flex-direction: column;
+    border-radius: $radius-md;
+
+    .btn {
+      width: 100%;
+    }
+  }
+}
+
+// Flash messages live in a fixed stack so they are visible after redirects.
+.flash-stack {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  z-index: 300;
+  display: grid;
+  gap: 0.65rem;
+  width: min(23rem, calc(100vw - 2rem));
+  pointer-events: none;
+}
+
+.flash {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.85rem 0.9rem 0.85rem 1rem;
+  border: 1px solid $border;
+  border-left: 4px solid $success;
+  border-radius: $radius-sm;
+  background: $white;
+  box-shadow: $shadow-soft;
+  pointer-events: auto;
+  animation: pop 0.35s $ease both;
+
+  &--error {
+    border-left-color: $danger;
+  }
+
+  &--info {
+    border-left-color: $brand-500;
+  }
+
+  &.is-leaving {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s $ease, transform 0.3s $ease;
+  }
+
+  &__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: $radius-pill;
+    background: rgba($success, 0.12);
+    color: $success;
+  }
+
+  &--error &__icon {
+    background: rgba($danger, 0.12);
+    color: $danger;
+  }
+
+  &--info &__icon {
+    background: rgba($brand-500, 0.12);
+    color: $brand-700;
+  }
+
+  &__message {
+    flex: 1;
+    color: $ink;
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  &__close {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border: 0;
+    border-radius: $radius-pill;
+    background: transparent;
+    color: $muted;
+    transition: background-color 0.2s $ease, color 0.2s $ease;
+
+    &:hover {
+      background: $cream-deep;
+      color: $navy-900;
+    }
+  }
+}
+
+@include below(560px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
