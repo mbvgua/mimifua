@@ -9,7 +9,7 @@ services:
       ENVIRONMENT: production
       SECURE_COOKIES: "false"
       SECRET_KEY: ${SECRET_KEY:-change-me-before-deploying}
-      DATABASE_PATH: /app/data/mimifua.db
+      DATABASE_URL: /app/data/mimifua.db
     volumes:
       - mimifua_data:/app/data
 

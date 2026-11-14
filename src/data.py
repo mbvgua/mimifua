@@ -1,4 +1,5 @@
-"""Structured content for the MimiFua site.
+"""
+Structured content for the MimiFua site.
 
 Keeping copy and image references in one module makes the pages easy to edit
 without digging through templates. Images are live Unsplash URLs so they can be
@@ -43,9 +44,21 @@ SOCIALS = [
         "href": "https://instagram.com/mimifua",
         "icon": "instagram",
     },
-    {"label": "Facebook", "href": "https://facebook.com/mimifua", "icon": "facebook"},
-    {"label": "X", "href": "https://x.com/mimifua", "icon": "x"},
-    {"label": "LinkedIn", "href": "https://linkedin.com/company/mimifua", "icon": "linkedin"},
+    {
+        "label": "Facebook",
+        "href": "https://facebook.com/mimifua",
+        "icon": "facebook",
+    },
+    {
+        "label": "X",
+        "href": "https://x.com/mimifua",
+        "icon": "x",
+    },
+    {
+        "label": "LinkedIn",
+        "href": "https://linkedin.com/company/mimifua",
+        "icon": "linkedin",
+    },
 ]
 
 HERO = {

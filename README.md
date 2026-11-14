@@ -38,7 +38,7 @@ served from `app/static/css/main.css`, so no Node process is needed at runtime.
 ## Tests
 
 ```bash
-python -m pytest
+make test
 ```
 
 Tests use a temporary SQLite database and cover page rendering, forms, CSRF

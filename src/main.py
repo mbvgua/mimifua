@@ -11,18 +11,29 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.sessions import SessionMiddleware
 from starlette.staticfiles import StaticFiles
 
-from app.config import BASE_DIR, settings
-from app.database import init_db
-from app.routers import auth, pages
-from app.web import render
+from src.config import get_settings
+from src.database.config import get_db, engine
+from src.templating import render
 
-STATIC_DIR = BASE_DIR / "static"
+settings = get_settings()
 
 
 @asynccontextmanager
-async def lifespan(_: FastAPI):
-    init_db()
+async def lifespan(_app: FastAPI):
+    """
+    modern method in FastAPI in that handles application startup/shutdown.
+
+    tables are created here rather than at import time. create_all is additive
+    only - it will not alter an existing table, so a schema change needs either
+    a fresh database or a migration tool.
+    """
+    # startup
+    get_db()
+
     yield
+
+    # shutdown
+    await engine.dispose()
 
 
 def create_app() -> FastAPI:
@@ -37,32 +48,40 @@ def create_app() -> FastAPI:
 
     app.add_middleware(
         SessionMiddleware,
-        secret_key=settings.secret_key,
+        secret_key=settings.secret_key.get_secret_value(),
         session_cookie=settings.session_cookie,
         max_age=settings.session_max_age,
         same_site="lax",
-        https_only=settings.secure_cookies,
+        https_only=(
+            settings.secure_https_cookies_only if settings.is_production else False
+        ),
     )
     app.add_middleware(GZipMiddleware, minimum_size=600)
 
-    app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+    app.mount("/static", StaticFiles(directory=settings.static_dir), name="static")
+
+    # import and register routers
+    from src.routers import auth, pages, dashboard
+
     app.include_router(pages.router)
     app.include_router(auth.router)
-    app.include_router(auth.dashboard_router)
+    app.include_router(dashboard.router)
 
     @app.middleware("http")
     async def security_headers(request: Request, call_next):
         response = await call_next(request)
         response.headers.setdefault("X-Content-Type-Options", "nosniff")
         response.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
-        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        response.headers.setdefault(
+            "Referrer-Policy", "strict-origin-when-cross-origin"
+        )
         response.headers.setdefault(
             "Permissions-Policy", "camera=(), microphone=(), geolocation=()"
         )
         return response
 
-    @app.get("/healthz", include_in_schema=False)
-    def healthz():
+    @app.get("/health", include_in_schema=False)
+    def health():
         return {"status": "ok"}
 
     @app.exception_handler(StarletteHTTPException)

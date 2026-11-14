@@ -20,5 +20,8 @@ def valid_phone(value: str) -> bool:
     """Kenyan mobile numbers, accepted in local or international format."""
     if not value:
         return True
+
+    # remove all whitespaces, leaving a continous number
     digits = re.sub(r"[\s()\-]", "", value)
+
     return bool(PHONE_RE.fullmatch(digits))

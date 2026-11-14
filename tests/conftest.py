@@ -12,7 +12,7 @@ import tempfile
 from pathlib import Path
 
 TEST_ROOT = Path(tempfile.mkdtemp(prefix="mimifua-tests-"))
-os.environ["DATABASE_PATH"] = str(TEST_ROOT / "test.db")
+os.environ["DATABASE_URL"] = str(TEST_ROOT / "test.db")
 os.environ["SECRET_KEY"] = "test-only-secret-key"
 os.environ["ENVIRONMENT"] = "development"
 os.environ["SECURE_COOKIES"] = "false"

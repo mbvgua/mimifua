@@ -1,9 +1,15 @@
+"""
+Renders the public pages within the application. These are accessed by all
+users within that randomly visit the applications website. Not
+authorization/authenticationof any kind is required to view the defined URL's.
+"""
+
 from __future__ import annotations
 
 from fastapi import APIRouter, Form, HTTPException, Request
 from fastapi.responses import RedirectResponse
 
-from app.data import (
+from src.data import (
     ADDONS,
     FAQ_CATEGORIES,
     FAQS,
@@ -19,10 +25,8 @@ from app.data import (
     TIMELINE,
     VALUES,
 )
-from app.database import add_subscriber, save_message
-from app.security import csrf_token_is_valid, safe_next_url
-from app.validators import clean, valid_email, valid_phone
-from app.web import flash, render
+from src.utils.validators import clean, valid_email, valid_phone
+from src.templating import flash, render
 
 router = APIRouter()
 
@@ -32,7 +36,7 @@ def home(request: Request):
     return render(
         request,
         "pages/home.html",
-        page_title="Fresh clothes, zero fuss",
+        page_title="Homepage",
         hero_eyebrow=HERO["eyebrow"],
         hero_image=HERO["image"],
         hero_image_alt=HERO["image_alt"],
@@ -52,7 +56,7 @@ def about(request: Request):
     return render(
         request,
         "pages/about.html",
-        page_title="Our story",
+        page_title="About Us",
         values=VALUES,
         stats=STATS,
         team=TEAM,
@@ -60,12 +64,12 @@ def about(request: Request):
     )
 
 
-@router.get("/our-services")
+@router.get("/services")
 def services(request: Request):
     return render(
         request,
         "pages/services.html",
-        page_title="Laundry & dry-cleaning services",
+        page_title="Services",
         services=SERVICES,
         plans=PLANS,
         addons=ADDONS,
@@ -78,7 +82,7 @@ def faqs_page(request: Request):
     return render(
         request,
         "pages/faqs.html",
-        page_title="Frequently asked questions",
+        page_title="FAQs",
         faqs=FAQS,
         categories=FAQ_CATEGORIES,
     )
@@ -89,15 +93,19 @@ def contact(request: Request, plan: str = "", service: str = ""):
     form = {}
     if service in SERVICE_OPTIONS:
         form["service"] = service
+
     return render(
         request,
         "pages/contact.html",
-        page_title="Contact us",
+        page_title="Contact Us",
         service_options=SERVICE_OPTIONS,
         selected_plan=plan,
         form=form,
         errors={},
     )
+
+
+# --- POST
 
 
 @router.post("/contact-us")
@@ -180,6 +188,8 @@ def newsletter_subscribe(
         flash(request, "That email doesn't look right. Try again?", "error")
     else:
         add_subscriber(cleaned)
-        flash(request, "You're on the list. A little freshness is on its way.", "success")
+        flash(
+            request, "You're on the list. A little freshness is on its way.", "success"
+        )
 
     return RedirectResponse(safe_next_url(next_path, "/"), status_code=303)
