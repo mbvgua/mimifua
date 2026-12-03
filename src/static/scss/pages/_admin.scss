@@ -1,0 +1,75 @@
+// Admin: a plain ledger table for customer accounts.
+
+.admin-table {
+  border-top: 2px solid $navy-900;
+  border-bottom: 1px solid $border;
+  overflow-x: auto;
+
+  &__head,
+  &__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 6rem 6rem 7rem;
+    align-items: center;
+    gap: 1rem;
+    min-width: 44rem;
+    padding: 0.8rem 0.9rem;
+    border-bottom: 1px solid $border;
+  }
+
+  &__head {
+    background: $cream-deep;
+    color: $muted-light;
+    font-family: $font-mono;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  &__row {
+    background: $white;
+    font-size: 0.88rem;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    &:hover {
+      background: $brand-50;
+    }
+
+    strong {
+      font-size: 0.9rem;
+    }
+
+    > span {
+      color: $muted;
+      font-family: $font-mono;
+      font-size: 0.72rem;
+    }
+
+    .tag {
+      justify-self: start;
+      color: $brand-700;
+      font-family: $font-mono;
+      font-size: 0.58rem;
+    }
+  }
+}
+
+@include below(680px) {
+  .admin-table__head {
+    display: none;
+  }
+
+  .admin-table__row {
+    grid-template-columns: 1fr auto;
+    gap: 0.25rem 1rem;
+    min-width: 0;
+    padding-block: 0.9rem;
+
+    > span:nth-child(2) {
+      grid-column: 1 / -1;
+      order: 3;
+    }
+  }
+}

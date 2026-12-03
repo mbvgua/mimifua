@@ -8,19 +8,22 @@ from __future__ import annotations
 
 import os
 import re
+import sqlite3
 import tempfile
 from pathlib import Path
 
 TEST_ROOT = Path(tempfile.mkdtemp(prefix="mimifua-tests-"))
-os.environ["DATABASE_URL"] = str(TEST_ROOT / "test.db")
+TEST_DB = TEST_ROOT / "test.db"
+
+os.environ["DATABASE_URL"] = str(TEST_DB)
 os.environ["SECRET_KEY"] = "test-only-secret-key"
 os.environ["ENVIRONMENT"] = "development"
-os.environ["SECURE_COOKIES"] = "false"
+os.environ["SECURE_HTTPS_COOKIES_ONLY"] = "false"
 
 import pytest
 from fastapi.testclient import TestClient
 
-from app.main import app
+from src.main import app
 
 CSRF_PATTERN = re.compile(r'name="csrf_token" value="([^"]+)"')
 
@@ -43,3 +46,18 @@ def csrf_for(client):
         return match.group(1)
 
     return _token
+
+
+@pytest.fixture
+def fetch_one():
+    """Query the test database directly so assertions do not need the ORM."""
+
+    def _fetch(sql: str, params: tuple = ()):
+        connection = sqlite3.connect(TEST_DB)
+        connection.row_factory = sqlite3.Row
+        try:
+            return connection.execute(sql, params).fetchone()
+        finally:
+            connection.close()
+
+    return _fetch

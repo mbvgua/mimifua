@@ -8,6 +8,7 @@ inactive for a minute and is no longer an industry standard.
 from __future__ import annotations
 
 from argon2 import PasswordHasher
+from argon2.exceptions import InvalidHashError, VerificationError, VerifyMismatchError
 
 hashing_algo = PasswordHasher()
 
@@ -57,4 +58,7 @@ def verify_password(password: str, hashed_password: str) -> bool:
         False
     """
 
-    return hashing_algo.verify(password, hashed_password)
+    try:
+        return hashing_algo.verify(hash=hashed_password, password=password)
+    except (VerificationError, VerifyMismatchError, InvalidHashError):
+        return False

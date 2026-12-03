@@ -11,12 +11,13 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
+make seed   # optional: create the demo accounts
 make dev
 ```
 
 Open <http://127.0.0.1:8000>.
 
-The demo account is seeded on first startup:
+The demo customer is:
 
 ```text
 demo@mimifua.co.ke
@@ -29,11 +30,11 @@ Styles are split into `abstracts`, `base`, `components` and `pages`. Compile the
 with the globally installed Sass binary whenever you edit a `.scss` file:
 
 ```bash
-sass app/static/scss/main.scss app/static/css/main.css --no-source-map
+sass src/static/scss/main.scss src/static/css/main.css --no-source-map
 ```
 
 Use `--style=compressed` for a production build. The compiled stylesheet is
-served from `app/static/css/main.css`, so no Node process is needed at runtime.
+served from `src/static/css/main.css`, so no Node process is needed at runtime.
 
 ## Tests
 
@@ -57,5 +58,5 @@ Or with Compose:
 docker compose up --build
 ```
 
-Set `SECURE_COOKIES=true` when serving over HTTPS. The Compose setup keeps the
-SQLite database in a named volume.
+Set `SECURE_HTTPS_COOKIES_ONLY=true` when serving over HTTPS. The Compose setup
+keeps the SQLite database in a named volume.

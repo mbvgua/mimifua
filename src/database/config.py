@@ -66,3 +66,13 @@ async def get_db():
     """
     async with AsyncSessionLocal() as session:
         yield session
+
+
+async def init_db() -> None:
+    """Create the schema. Safe to call on every startup: it is additive only."""
+
+    # Import here so every model is registered on Base.metadata first.
+    from src.database import models  # noqa: F401
+
+    async with engine.begin() as connection:
+        await connection.run_sync(Base.metadata.create_all)

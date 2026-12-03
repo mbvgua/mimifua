@@ -6,32 +6,38 @@
 {% block content %}
 <section class="auth-page">
   <div class="container auth-page__grid">
-    <aside class="auth-visual auth-visual--signup" aria-label="Join MimiFua">
-      <img src="https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=1100&q=80" alt="A calm, organised home laundry room" width="1100" height="1300">
+    <aside class="auth-visual" aria-label="Join MimiFua">
+      <img src="https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=1100&q=80" alt="A laundry basket filled with clean clothes" width="1100" height="1300" loading="lazy">
       <div class="auth-visual__overlay"></div>
       <div class="auth-visual__content">
-        <span class="auth-visual__eyebrow">{{ icon("heart", "h-4 w-4") }} Join the club</span>
-        <blockquote>“The first pickup felt almost too easy. Now it is the most reliable thing in my week.”</blockquote>
+        <blockquote>
+          “The first pickup felt almost too easy. Now it is the most reliable part
+          of my week.”
+        </blockquote>
+        <div class="auth-visual__person">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80" alt="" width="44" height="44" loading="lazy">
+          <div><strong>Peter K.</strong><span>Westlands · Business account</span></div>
+        </div>
         <div class="auth-perks">
           <span>{{ icon("check", "h-4 w-4") }} Free pickup over 5kg</span>
           <span>{{ icon("check", "h-4 w-4") }} 25% off with the monthly club</span>
-          <span>{{ icon("check", "h-4 w-4") }} Real-time order updates</span>
+          <span>{{ icon("check", "h-4 w-4") }} Order updates on WhatsApp</span>
         </div>
-      </div>
-      <div class="auth-visual__sticker">
-        {{ icon("sparkles", "h-5 w-5") }}
-        <span>First wash? Use code FRESH10</span>
       </div>
     </aside>
 
     <div class="auth-panel">
       <div class="auth-panel__head">
-        <span class="eyebrow">{{ icon("sparkles", "h-4 w-4") }} Create your account</span>
-        <h1>Less laundry.<br>More life.</h1>
-        <p>Create an account to book pickups, save your preferences and track every order.</p>
+        <p class="kicker">Create an account</p>
+        <h1>Less laundry.<br>More evening.</h1>
+        <p>Save your address, book faster and track every order from the dashboard.</p>
       </div>
 
-      <form action="/auth/signup" method="post" class="auth-form" novalidate>
+      {% if errors.get('form') %}
+      <div class="form-alert" role="alert">{{ icon("alert", "h-5 w-5") }} {{ errors.get('form') }}</div>
+      {% endif %}
+
+      <form action="/api/auth/register" method="post" class="auth-form" novalidate>
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
         <div class="form-row">
@@ -90,21 +96,15 @@
 
         <div class="form-check">
           <input id="signup-terms" name="terms" type="checkbox" {% if form.get('terms') %}checked{% endif %}>
-          <label for="signup-terms">I agree to the MimiFua service terms and privacy policy. *</label>
+          <label for="signup-terms">I agree to the service terms and privacy policy. *</label>
         </div>
         {% if errors.get('terms') %}<p class="form-error">{{ errors.get('terms') }}</p>{% endif %}
 
-        <button type="submit" class="btn btn--primary btn--lg btn--block">Create my account {{ icon("arrow-right", "h-4 w-4") }}</button>
+        <button type="submit" class="btn btn--primary btn--lg btn--block">Create account {{ icon("arrow-right", "h-4 w-4") }}</button>
       </form>
 
       <div class="auth-panel__switch">
-        <p>Already have an account? <a href="/auth/signin">Sign in {{ icon("arrow-up-right", "h-3.5 w-3.5") }}</a></p>
-      </div>
-
-      <div class="auth-panel__trust">
-        <span>{{ icon("shield", "h-4 w-4") }} Secure sign up</span>
-        <span>{{ icon("clock", "h-4 w-4") }} 24h support</span>
-        <span>{{ icon("leaf", "h-4 w-4") }} Eco-first cleaning</span>
+        <p>Already have an account? <a href="/auth/login">Sign in {{ icon("arrow-up-right", "h-3.5 w-3.5") }}</a></p>
       </div>
     </div>
   </div>

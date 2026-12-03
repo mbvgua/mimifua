@@ -1,0 +1,1 @@
+"""MimiFua command-line scripts."""

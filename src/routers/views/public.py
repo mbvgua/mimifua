@@ -1,13 +1,13 @@
 """
-Renders the public pages within the application. These are accessed by all
-users within that randomly visit the applications website. Not
-authorization/authenticationof any kind is required to view the defined URL's.
+Public pages: home, about, services, FAQs and contact.
+
+Their matching form submissions live in ``src.routers.api.public`` so the
+browser can use plain HTML forms while JSON clients hit the same endpoints.
 """
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Form, HTTPException, Request
-from fastapi.responses import RedirectResponse
+from fastapi import APIRouter, Depends, Request
 
 from src.data import (
     ADDONS,
@@ -25,14 +25,15 @@ from src.data import (
     TIMELINE,
     VALUES,
 )
-from src.utils.validators import clean, valid_email, valid_phone
-from src.templating import flash, render
+from src.database.models import User
+from src.templating import render
+from src.utils.auth import get_current_user
 
-router = APIRouter()
+router = APIRouter(tags=["pages"])
 
 
 @router.get("/")
-def home(request: Request):
+def home(request: Request, user: User | None = Depends(get_current_user)):
     return render(
         request,
         "pages/home.html",
@@ -48,11 +49,12 @@ def home(request: Request):
         stats=STATS,
         testimonials=TESTIMONIALS,
         faqs=FAQS[:6],
+        user=user,
     )
 
 
 @router.get("/about-us")
-def about(request: Request):
+def about(request: Request, user: User | None = Depends(get_current_user)):
     return render(
         request,
         "pages/about.html",
@@ -61,11 +63,13 @@ def about(request: Request):
         stats=STATS,
         team=TEAM,
         timeline=TIMELINE,
+        user=user,
     )
 
 
+@router.get("/our-services")
 @router.get("/services")
-def services(request: Request):
+def services(request: Request, user: User | None = Depends(get_current_user)):
     return render(
         request,
         "pages/services.html",
@@ -74,22 +78,29 @@ def services(request: Request):
         plans=PLANS,
         addons=ADDONS,
         faqs=FAQS[:5],
+        user=user,
     )
 
 
 @router.get("/faqs")
-def faqs_page(request: Request):
+def faqs(request: Request, user: User | None = Depends(get_current_user)):
     return render(
         request,
         "pages/faqs.html",
         page_title="FAQs",
         faqs=FAQS,
         categories=FAQ_CATEGORIES,
+        user=user,
     )
 
 
 @router.get("/contact-us")
-def contact(request: Request, plan: str = "", service: str = ""):
+def contact(
+    request: Request,
+    plan: str = "",
+    service: str = "",
+    user: User | None = Depends(get_current_user),
+):
     form = {}
     if service in SERVICE_OPTIONS:
         form["service"] = service
@@ -102,94 +113,5 @@ def contact(request: Request, plan: str = "", service: str = ""):
         selected_plan=plan,
         form=form,
         errors={},
+        user=user,
     )
-
-
-# --- POST
-
-
-@router.post("/contact-us")
-def contact_submit(
-    request: Request,
-    name: str = Form(""),
-    email: str = Form(""),
-    phone: str = Form(""),
-    service: str = Form(""),
-    message: str = Form(""),
-    csrf_token: str = Form(""),
-):
-    if not csrf_token_is_valid(request, csrf_token):
-        raise HTTPException(
-            status_code=400,
-            detail="Your form session expired. Please refresh and try again.",
-        )
-
-    form = {
-        "name": clean(name, limit=80),
-        "email": clean(email, limit=160).lower(),
-        "phone": clean(phone, limit=30),
-        "service": clean(service, limit=80),
-        "message": clean(message, limit=2000),
-    }
-    errors: dict[str, str] = {}
-
-    if len(form["name"]) < 2:
-        errors["name"] = "Please tell us your name."
-    if not valid_email(form["email"]):
-        errors["email"] = "Enter a valid email address."
-    if not valid_phone(form["phone"]):
-        errors["phone"] = "Enter a valid Kenyan mobile number."
-    if form["service"] not in SERVICE_OPTIONS:
-        errors["service"] = "Choose the service you need."
-    if len(form["message"]) < 10:
-        errors["message"] = "Add a little more detail (at least 10 characters)."
-
-    if errors:
-        return render(
-            request,
-            "pages/contact.html",
-            page_title="Contact us",
-            service_options=SERVICE_OPTIONS,
-            selected_plan="",
-            form=form,
-            errors=errors,
-        )
-
-    save_message(
-        name=form["name"],
-        email=form["email"],
-        phone=form["phone"],
-        service=form["service"],
-        message=form["message"],
-    )
-    flash(
-        request,
-        "Got it! Your message is with our team — we'll reply within one working day.",
-        "success",
-    )
-    return RedirectResponse("/contact-us", status_code=303)
-
-
-@router.post("/newsletter")
-def newsletter_subscribe(
-    request: Request,
-    email: str = Form(""),
-    csrf_token: str = Form(""),
-    next_path: str = Form("/"),
-):
-    if not csrf_token_is_valid(request, csrf_token):
-        raise HTTPException(
-            status_code=400,
-            detail="Your form session expired. Please refresh and try again.",
-        )
-
-    cleaned = clean(email, limit=160).lower()
-    if not valid_email(cleaned):
-        flash(request, "That email doesn't look right. Try again?", "error")
-    else:
-        add_subscriber(cleaned)
-        flash(
-            request, "You're on the list. A little freshness is on its way.", "success"
-        )
-
-    return RedirectResponse(safe_next_url(next_path, "/"), status_code=303)

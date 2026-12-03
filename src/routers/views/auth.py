@@ -1,66 +1,73 @@
 """
-Render pages associated with authentication/authorization logic,mainly the
-login, logout and forgot-password pages.
+HTML authentication pages.
+
+The matching POST endpoints live in ``src.routers.api.auth``; every form on
+these pages posts straight to ``/api/auth/...`` so the site works without
+JavaScript while JSON clients share the same business rules.
 """
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Depends, Request, status
 from fastapi.responses import RedirectResponse
 
+from src.database.models import User
+from src.templating import render
 from src.utils.auth import get_current_user
-from src.templating import flash, render
+from src.utils.csrf_tokens import safe_next_url
 
 router = APIRouter(prefix="/auth")
 
 
-def _safe_next_url(value: str | None, fallback: str = "/dashboard") -> str:
-    """Only allow local redirects so ?next= cannot become an open redirect."""
-    if value and value.startswith("/") and not value.startswith("//"):
-        return value
-    return fallback
-
-
 @router.get("")
 @router.get("/")
-def auth_index():
-    return RedirectResponse(
-        "/auth/login",
-        status_code=307,
-    )
+def _login_redirect():
+    return RedirectResponse("/auth/login", status_code=307)
 
 
 @router.get("/login")
-def login(request: Request, next: str = "/dashboard"):
-    if get_current_user(request):
-        return RedirectResponse("/dashboard", status_code=303)
+def login(
+    request: Request,
+    next: str = "/dashboard",
+    user: User | None = Depends(get_current_user),
+):
+    if user is not None:
+        return RedirectResponse(
+            "/dashboard",
+            status_code=status.HTTP_303_SEE_OTHER,
+        )
 
     return render(
         request,
         "auth/login.html",
-        page_title="Login to your Account",
-        next_url=_safe_next_url(next),
+        page_title="Sign in",
+        next_url=safe_next_url(next),
         form={},
         errors={},
+        user=None,
     )
 
 
 @router.get("/register")
-def register(request: Request):
-    if get_current_user(request):
-        return RedirectResponse("/dashboard", status_code=303)
+def register(request: Request, user: User | None = Depends(get_current_user)):
+    if user is not None:
+        return RedirectResponse("/dashboard", status_code=status.HTTP_303_SEE_OTHER)
 
     return render(
         request,
         "auth/register.html",
-        page_title="Register an Account",
+        page_title="Create an account",
         form={},
         errors={},
+        user=None,
     )
 
 
 @router.get("/forgot-password")
-def forgot_password(request: Request):
+def forgot_password(
+    request: Request,
+    user: User | None = Depends(get_current_user),
+):
     return render(
         request,
         "auth/forgot-password.html",
@@ -68,4 +75,5 @@ def forgot_password(request: Request):
         form={},
         errors={},
         sent=False,
+        user=user,
     )

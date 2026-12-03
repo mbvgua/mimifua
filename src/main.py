@@ -12,23 +12,19 @@ from starlette.middleware.sessions import SessionMiddleware
 from starlette.staticfiles import StaticFiles
 
 from src.config import get_settings
-from src.database.config import get_db, engine
+from src.database.config import engine, init_db
 from src.templating import render
+from src.utils.auth import resolve_session_user
 
 settings = get_settings()
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    """
-    modern method in FastAPI in that handles application startup/shutdown.
+    """Create the schema before the first request."""
 
-    tables are created here rather than at import time. create_all is additive
-    only - it will not alter an existing table, so a schema change needs either
-    a fresh database or a migration tool.
-    """
     # startup
-    get_db()
+    await init_db()
 
     yield
 
@@ -43,7 +39,7 @@ def create_app() -> FastAPI:
         version="2.0.0",
         lifespan=lifespan,
         docs_url=None if settings.is_production else "/docs",
-        redoc_url=None,
+        redoc_url=None if settings.is_production else "/redoc",
     )
 
     app.add_middleware(
@@ -60,12 +56,24 @@ def create_app() -> FastAPI:
 
     app.mount("/static", StaticFiles(directory=settings.static_dir), name="static")
 
-    # import and register routers
-    from src.routers import auth, pages, dashboard
+    # HTML pages and JSON endpoints have separate routers but share services.
+    from src.routers.api import admin as admin_api
+    from src.routers.api import auth as auth_api
+    from src.routers.api import public as public_api
+    from src.routers.api import users as users_api
+    from src.routers.views import admin as admin_views
+    from src.routers.views import auth as auth_views
+    from src.routers.views import public as public_views
+    from src.routers.views import users as users_views
 
-    app.include_router(pages.router)
-    app.include_router(auth.router)
-    app.include_router(dashboard.router)
+    app.include_router(public_views.router)
+    app.include_router(auth_views.router)
+    app.include_router(users_views.router)
+    app.include_router(admin_views.router)
+    app.include_router(auth_api.router)
+    app.include_router(public_api.router)
+    app.include_router(users_api.router)
+    app.include_router(admin_api.router)
 
     @app.middleware("http")
     async def security_headers(request: Request, call_next):
@@ -81,19 +89,23 @@ def create_app() -> FastAPI:
         return response
 
     @app.get("/health", include_in_schema=False)
+    @app.get("/healthz", include_in_schema=False)
     def health():
         return {"status": "ok"}
 
     @app.exception_handler(StarletteHTTPException)
     async def http_exception_handler(request: Request, exc: StarletteHTTPException):
         if exc.status_code == 404:
+            user = await resolve_session_user(request)
             return render(
                 request,
                 "errors/404.html",
                 page_title="Page not found",
-                meta_description="That page has gone missing. Let's get you back to fresh laundry.",
+                meta_description="That page is not here. Let's get you back to clean laundry.",
                 status_code=404,
+                user=user,
             )
+
         return JSONResponse(
             {"detail": exc.detail},
             status_code=exc.status_code,

@@ -23,7 +23,7 @@
   background: $navy-900;
   box-shadow: $shadow-lift;
 
-  > img {
+  >img {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -111,6 +111,48 @@
     }
   }
 
+  &__facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    margin-top: 1.5rem;
+    padding-top: 1.15rem;
+
+    &>div {
+      min-width: 0;
+      padding-inline: 0.85rem;
+
+      &:first-child {
+        padding-left: 0;
+      }
+
+      &:not(:last-child) {
+        border-right: 1px solid rgba($white, 0.16);
+      }
+
+      &:last-child {
+        padding-right: 0;
+      }
+    }
+
+    dt {
+      color: rgba($white, 0.55);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    dd {
+      margin: 0.4rem 0 0;
+      color: $white;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+  }
+
   &__sticker {
     position: absolute;
     top: 1.2rem;
@@ -183,7 +225,7 @@
     p {
       font-size: 0.84rem;
 
-      + p {
+      +p {
         margin-top: 0.35rem;
       }
     }
@@ -302,7 +344,7 @@
     font-size: 0.84rem;
   }
 
-  .btn + .btn {
+  .btn+.btn {
     margin-top: 0.55rem;
   }
 }

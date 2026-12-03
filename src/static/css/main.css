@@ -1,3 +1,11 @@
+/*
+To compile this file, ensure you have a installed a global Sass binary:
+    $ sass static/scss/main.scss static/css/main.css --no-source-map --style=expanded
+To actively monitor it while making changes:
+    $ sass static/scss/main.scss static/css/main.css --no-source-map --style=expanded --watch
+
+Modules are imported so page-level styles stay small and easy to find.
+*/
 :root {
   --brand: #0790d4;
   --brand-deep: #0c608d;
@@ -4456,6 +4464,41 @@ strong {
   color: rgba(255, 255, 255, 0.62);
   font-size: 0.7rem;
 }
+.auth-visual__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 1.5rem;
+  padding-top: 1.15rem;
+}
+.auth-visual__facts > div {
+  min-width: 0;
+  padding-inline: 0.85rem;
+}
+.auth-visual__facts > div:first-child {
+  padding-left: 0;
+}
+.auth-visual__facts > div:not(:last-child) {
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+}
+.auth-visual__facts > div:last-child {
+  padding-right: 0;
+}
+.auth-visual__facts dt {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.auth-visual__facts dd {
+  margin: 0.4rem 0 0;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
 .auth-visual__sticker {
   position: absolute;
   top: 1.2rem;
@@ -5698,3 +5741,5 @@ strong {
     width: min(15rem, 80vw);
   }
 }
+
+/*# sourceMappingURL=main.css.map */

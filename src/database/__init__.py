@@ -1,0 +1,1 @@
+"""MimiFua database package."""

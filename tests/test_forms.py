@@ -4,8 +4,6 @@ from __future__ import annotations
 
 import uuid
 
-from app.database import get_connection
-
 VALID_MESSAGE = {
     "name": "Test Customer",
     "email": "customer@example.com",
@@ -15,7 +13,7 @@ VALID_MESSAGE = {
 }
 
 
-def test_contact_form_saves_message(client, csrf_for) -> None:
+def test_contact_form_saves_message(client, csrf_for, fetch_one) -> None:
     token = csrf_for("/contact-us")
     email = f"contact-{uuid.uuid4().hex[:8]}@example.com"
     payload = {**VALID_MESSAGE, "email": email, "csrf_token": token}
@@ -24,14 +22,13 @@ def test_contact_form_saves_message(client, csrf_for) -> None:
     assert response.status_code == 303
     assert response.headers["location"] == "/contact-us"
 
-    with get_connection() as connection:
-        row = connection.execute(
-            "SELECT name, service, message FROM messages WHERE email = ?", (email,)
-        ).fetchone()
-
+    row = fetch_one(
+        "SELECT guest_name, subject_category FROM messages WHERE guest_email = ?",
+        (email,),
+    )
     assert row is not None
-    assert row["name"] == "Test Customer"
-    assert row["service"] == "Wash & Fold"
+    assert row["guest_name"] == "Test Customer"
+    assert row["subject_category"] == "Wash & Fold"
 
 
 def test_contact_form_returns_validation_errors(client, csrf_for) -> None:
@@ -60,7 +57,7 @@ def test_contact_form_preselects_service_from_query(client) -> None:
     assert 'value="Dry Cleaning" selected' in response.text
 
 
-def test_newsletter_subscribes_and_flashes(client, csrf_for) -> None:
+def test_newsletter_subscribes_and_flashes(client, csrf_for, fetch_one) -> None:
     token = csrf_for("/")
     email = f"news-{uuid.uuid4().hex[:8]}@example.com"
 
@@ -72,10 +69,7 @@ def test_newsletter_subscribes_and_flashes(client, csrf_for) -> None:
     assert response.status_code == 303
     assert response.headers["location"] == "/"
 
-    with get_connection() as connection:
-        row = connection.execute(
-            "SELECT email FROM subscribers WHERE email = ?", (email,)
-        ).fetchone()
+    row = fetch_one("SELECT email FROM subscribers WHERE email = ?", (email,))
     assert row is not None
 
     followed = client.get("/")
@@ -90,7 +84,10 @@ def test_newsletter_rejects_invalid_email(client, csrf_for) -> None:
         follow_redirects=True,
     )
     assert response.status_code == 200
-    assert "That email doesn&#39;t look right" in response.text or "That email doesn't look right" in response.text
+    assert (
+        "That email doesn&#39;t look right" in response.text
+        or "That email doesn't look right" in response.text
+    )
 
 
 def test_newsletter_sanitises_open_redirect(client, csrf_for) -> None:

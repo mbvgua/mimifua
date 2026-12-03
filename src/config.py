@@ -12,7 +12,6 @@ tests can point DATABASE_URL at a throwaway database before anything is imported
 from __future__ import annotations
 from functools import lru_cache
 
-import os
 from pathlib import Path
 
 from pydantic import SecretStr

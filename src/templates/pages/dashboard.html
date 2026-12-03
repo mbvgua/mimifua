@@ -15,7 +15,7 @@
       </div>
       <div class="dashboard__header-actions">
         <a href="/contact-us" class="btn btn--primary">Book a pickup {{ icon("arrow-right", "h-4 w-4") }}</a>
-        <form action="/auth/signout" method="post">
+        <form action="/api/auth/logout" method="post">
           <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
           <button type="submit" class="btn btn--ghost">Sign out {{ icon("logout", "h-4 w-4") }}</button>
         </form>
@@ -139,9 +139,9 @@
         </article>
 
         <article class="profile-card" data-reveal data-reveal-delay="200">
-          <div class="profile-card__avatar">{{ user.name[0] | upper }}</div>
+          <div class="profile-card__avatar">{{ user.username[0] | upper }}</div>
           <div class="profile-card__details">
-            <strong>{{ user.name }}</strong>
+            <strong>{{ user.username }}</strong>
             <span>{{ user.email }}</span>
             <small>Member since 2023</small>
           </div>

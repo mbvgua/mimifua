@@ -4,16 +4,16 @@ from __future__ import annotations
 
 import uuid
 
-from app.security import safe_next_url
+from src.security import safe_next_url
 
 DEMO_EMAIL = "demo@mimifua.co.ke"
 DEMO_PASSWORD = "freshclothes"
 
 
 def _signin(client, csrf_for, email: str = DEMO_EMAIL, password: str = DEMO_PASSWORD):
-    token = csrf_for("/auth/signin")
+    token = csrf_for("/auth/login")
     return client.post(
-        "/auth/signin",
+        "/auth/login",
         data={
             "email": email,
             "password": password,
@@ -28,7 +28,7 @@ def test_dashboard_requires_signin(client) -> None:
     client.cookies.clear()
     response = client.get("/dashboard", follow_redirects=False)
     assert response.status_code == 303
-    assert response.headers["location"] == "/auth/signin?next=/dashboard"
+    assert response.headers["location"] == "/auth/login?next=/dashboard"
 
 
 def test_demo_account_can_sign_in_and_out(client, csrf_for) -> None:
@@ -64,10 +64,10 @@ def test_wrong_password_is_rejected(client, csrf_for) -> None:
 def test_signup_creates_account_and_session(client, csrf_for) -> None:
     client.cookies.clear()
     email = f"new-{uuid.uuid4().hex[:8]}@example.com"
-    token = csrf_for("/auth/signup")
+    token = csrf_for("/auth/register")
 
     response = client.post(
-        "/auth/signup",
+        "/auth/register",
         data={
             "name": "Test Person",
             "email": email,
@@ -89,9 +89,9 @@ def test_signup_creates_account_and_session(client, csrf_for) -> None:
 
 def test_signup_rejects_duplicate_email(client, csrf_for) -> None:
     client.cookies.clear()
-    token = csrf_for("/auth/signup")
+    token = csrf_for("/auth/register")
     response = client.post(
-        "/auth/signup",
+        "/auth/register",
         data={
             "name": "Another Person",
             "email": DEMO_EMAIL,

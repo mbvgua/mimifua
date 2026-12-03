@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block body_class %}page-auth{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+  <div class="container auth-page__grid">
+    <aside class="auth-visual" aria-label="Why MimiFua">
+      <img src="https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?auto=format&fit=crop&w=1100&q=80" alt="A bright washing machine drum mid-cycle" width="1100" height="1300" loading="lazy">
+      <div class="auth-visual__overlay"></div>
+      <div class="auth-visual__content">
+        <blockquote>
+          “I leave the bag at reception on my way out and it is on my bed the next
+          evening.”
+        </blockquote>
+        <div class="auth-visual__person">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80" alt="" width="44" height="44" loading="lazy">
+          <div><strong>Wanjiku M.</strong><span>Kilimani · Club member</span></div>
+        </div>
+        <dl class="auth-visual__facts">
+        <div class="auth-visual__fact">
+            <dt>Hub</dt>
+            <dd>Westlands, Nairobi</dd>
+        </div>
+        <div class="auth-visual__fact">
+            <dt>Pickup</dt>
+            <dd>Mon – Sat</dd>
+        </div>
+        <div class="auth-visual__fact">
+            <dt>Return</dt>
+            <dd>Next day</dd>
+        </div>
+        </dl>
+      </div>
+    </aside>
+
+    <div class="auth-panel">
+      <div class="auth-panel__head">
+        <p class="kicker">Sign in</p>
+        <h1>Welcome back.</h1>
+        <p>Track pickups, reorder a wash and keep your club balance in one place.</p>
+      </div>
+
+      {% if errors.get('form') %}
+      <div class="form-alert" role="alert">{{ icon("alert", "h-5 w-5") }} {{ errors.get('form') }}</div>
+      {% endif %}
+
+      <form action="/api/auth/login" method="post" class="auth-form" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <input type="hidden" name="next" value="{{ next_url }}">
+
+        <div class="form-field">
+          <label for="signin-email">Email address</label>
+          <input id="signin-email" name="email" type="email" value="{{ form.get('email', '') }}" autocomplete="email" placeholder="you@example.com" required
+                 class="{% if errors.get('email') %}is-invalid{% endif %}"
+                 {% if errors.get('email') %}aria-invalid="true" aria-describedby="signin-email-error"{% endif %}>
+          {% if errors.get('email') %}<p class="form-error" id="signin-email-error">{{ errors.get('email') }}</p>{% endif %}
+        </div>
+
+        <div class="form-field">
+          <div class="form-field__label-row">
+            <label for="signin-password">Password</label>
+            <a href="/auth/forgot-password">Forgot password?</a>
+          </div>
+          <div class="password-field">
+            <input id="signin-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required
+                   class="{% if errors.get('password') %}is-invalid{% endif %}"
+                   {% if errors.get('password') %}aria-invalid="true" aria-describedby="signin-password-error"{% endif %}>
+            <button type="button" class="password-field__toggle" data-password-toggle aria-label="Show password">
+              <span data-eye-show>{{ icon("eye", "h-4 w-4") }}</span>
+              <span data-eye-hide hidden>{{ icon("eye-off", "h-4 w-4") }}</span>
+            </button>
+          </div>
+          {% if errors.get('password') %}<p class="form-error" id="signin-password-error">{{ errors.get('password') }}</p>{% endif %}
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--lg btn--block">Sign in {{ icon("arrow-right", "h-4 w-4") }}</button>
+      </form>
+
+      <div class="auth-panel__switch">
+        <p>New here? <a href="/auth/register">Create an account {{ icon("arrow-up-right", "h-3.5 w-3.5") }}</a></p>
+        <p class="auth-panel__demo">Demo account: <strong>demo@mimifua.co.ke</strong> / <strong>freshclothes</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

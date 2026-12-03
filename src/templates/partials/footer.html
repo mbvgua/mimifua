@@ -50,7 +50,7 @@
       <span class="footer__eyebrow">{{ icon("sparkles", "h-4 w-4") }} The fresh sheet</span>
       <h2 class="footer__newsletter-title">Laundry tips, offers and the odd meme.</h2>
       <p>One short email a month. Unsubscribe whenever you like.</p>
-      <form action="/newsletter" method="post" class="newsletter-form">
+      <form action="/api/newsletter" method="post" class="newsletter-form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
         <input type="hidden" name="next_path" value="{{ current_path }}">
         <label class="sr-only" for="newsletter-email">Email address</label>

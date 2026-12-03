@@ -7,9 +7,10 @@ services:
       - "8000:8000"
     environment:
       ENVIRONMENT: production
-      SECURE_COOKIES: "false"
+      # Set to "true" only when the site is served over HTTPS.
+      SECURE_HTTPS_COOKIES_ONLY: "false"
       SECRET_KEY: ${SECRET_KEY:-change-me-before-deploying}
-      DATABASE_URL: /app/data/mimifua.db
+      DATABASE_URL: sqlite+aiosqlite:////app/data/mimifua.db
     volumes:
       - mimifua_data:/app/data
 

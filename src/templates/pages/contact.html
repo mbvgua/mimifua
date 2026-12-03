@@ -42,7 +42,11 @@
       </div>
       {% endif %}
 
-      <form action="/contact-us" method="post" class="contact-form" novalidate>
+      {% if errors.get('form') %}
+      <div class="form-alert" role="alert">{{ icon("alert", "h-5 w-5") }} {{ errors.get('form') }}</div>
+      {% endif %}
+
+      <form action="/api/contact" method="post" class="contact-form" novalidate>
         <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
         <div class="form-row">
