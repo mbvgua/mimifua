@@ -1,0 +1,18 @@
+{% from "partials/icons.html" import icon %}
+{% macro faq_list(faqs, numbered=true) -%}
+<div class="faq-list" data-faq-list>
+  {% for faq in faqs %}
+  <details class="faq-item" data-faq-item data-category="{{ faq.category }}"{% if loop.first and numbered %} open{% endif %}>
+    <summary class="faq-item__summary">
+      {% if numbered %}<span class="faq-item__number">{{ "%02d" | format(loop.index) }}</span>{% endif %}
+      <span class="faq-item__question">{{ faq.question }}</span>
+      <span class="faq-item__toggle" aria-hidden="true">{{ icon("chevron-down", "h-4 w-4") }}</span>
+    </summary>
+    <div class="faq-item__answer">
+      <span class="faq-item__tag">{{ faq.category }}</span>
+      <p>{{ faq.answer }}</p>
+    </div>
+  </details>
+  {% endfor %}
+</div>
+{%- endmacro %}

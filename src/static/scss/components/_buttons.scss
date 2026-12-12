@@ -1,0 +1,127 @@
+// Button system: one base, a handful of colour and size modifiers.
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.35rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  font-family: $font-sans;
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  transition:
+    transform 0.25s $ease,
+    box-shadow 0.25s $ease,
+    background-color 0.25s $ease,
+    border-color 0.25s $ease,
+    color 0.25s $ease;
+
+  svg {
+    flex: none;
+    transition: transform 0.25s $ease;
+  }
+
+  &:hover {
+    transform: translateY(-1px);
+
+    svg {
+      transform: translateX(2px);
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.btn--primary {
+  background: $brand-500;
+  color: $white;
+  box-shadow: 0 12px 24px -14px rgba($brand-500, 0.75);
+
+  &:hover {
+    background: $brand-400;
+    box-shadow: 0 16px 30px -16px rgba($brand-500, 0.85);
+  }
+}
+
+.btn--sun {
+  background: $sun-400;
+  color: $brand-950;
+  box-shadow: 0 12px 24px -16px rgba($navy-950, 0.45);
+
+  &:hover {
+    background: $sun-300;
+    box-shadow: 0 16px 30px -16px rgba($navy-950, 0.5);
+  }
+}
+
+.btn--outline {
+  border-color: rgba($brand-500, 0.35);
+  background: transparent;
+  color: $brand-700;
+
+  &:hover {
+    border-color: $brand-500;
+    background: $brand-50;
+    color: $brand-700;
+  }
+}
+
+.btn--ghost {
+  background: $brand-100;
+  color: $brand-700;
+
+  &:hover {
+    background: $brand-200;
+  }
+}
+
+.btn--ghost-light {
+  border-color: rgba($white, 0.42);
+  background: transparent;
+  color: $white;
+
+  &:hover {
+    background: rgba($white, 0.12);
+    border-color: rgba($white, 0.7);
+  }
+}
+
+.btn--text {
+  padding-inline: 0.35rem;
+  background: transparent;
+  color: $navy-900;
+
+  &:hover {
+    color: $brand-500;
+
+    svg {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+.btn--sm {
+  padding: 0.6rem 1rem;
+  font-size: 0.84rem;
+}
+
+.btn--lg {
+  padding: 1rem 1.6rem;
+  font-size: 1rem;
+}
+
+.btn--block {
+  width: 100%;
+}

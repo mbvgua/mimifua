@@ -1,0 +1,22 @@
+{% from "partials/icons.html" import icon %}
+{% if flashes %}
+<div class="flash-stack" aria-live="polite" aria-atomic="false">
+  {% for item in flashes %}
+  <div class="flash flash--{{ item.category }}" role="status" data-flash>
+    <span class="flash__icon">
+      {% if item.category == "error" %}
+        {{ icon("alert", "h-5 w-5") }}
+      {% elif item.category == "info" %}
+        {{ icon("info", "h-5 w-5") }}
+      {% else %}
+        {{ icon("check", "h-5 w-5") }}
+      {% endif %}
+    </span>
+    <p class="flash__message">{{ item.message }}</p>
+    <button type="button" class="flash__close" data-dismiss-flash aria-label="Dismiss message">
+      {{ icon("close", "h-4 w-4") }}
+    </button>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}

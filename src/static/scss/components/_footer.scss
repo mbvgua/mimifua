@@ -1,0 +1,190 @@
+// Light 4-column sitemap footer for MiMi Fua.
+
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(3.25rem, 6vw, 4.75rem);
+  border-top: 1px solid $border;
+  background: $white;
+  color: $muted;
+}
+
+.footer__glow {
+  display: none;
+}
+
+.footer__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr) minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: clamp(1.75rem, 3vw, 3.25rem);
+  align-items: start;
+  padding-bottom: clamp(3rem, 5.5vw, 4.5rem);
+
+  >* {
+    min-width: 0;
+  }
+}
+
+.footer__brand {
+  .brand {
+    color: $ink;
+  }
+
+  .brand__mark {
+    background: $brand-800;
+
+    svg {
+      color: $white;
+    }
+  }
+
+  .brand__word {
+    font-size: 1.45rem;
+
+    span {
+      color: $brand-500;
+    }
+  }
+}
+
+.footer__blurb {
+  max-width: 23rem;
+  margin-top: 1.15rem;
+  color: $muted;
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.footer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.35rem;
+}
+
+.footer__social {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border: 1px solid $border;
+  border-radius: 50%;
+  background: $cream;
+  color: $muted;
+  transition:
+    transform 0.25s $ease,
+    background-color 0.25s $ease,
+    border-color 0.25s $ease,
+    color 0.25s $ease;
+
+  &:hover {
+    border-color: $brand-200;
+    background: $brand-100;
+    color: $brand-700;
+    transform: translateY(-2px);
+  }
+}
+
+.footer__column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+
+  a,
+  p {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    max-width: 100%;
+    color: $muted;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+    transition: color 0.2s $ease;
+  }
+
+  a:hover {
+    color: $brand-700;
+  }
+
+  svg {
+    flex: none;
+    margin-top: 0.2rem;
+    color: $brand-500;
+  }
+}
+
+.footer__heading {
+  margin-bottom: 0.55rem;
+  color: $ink;
+  font-family: $font-sans;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.footer__bottom {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding-block: 1.4rem;
+  border-top: 1px solid $border;
+
+  p {
+    color: $muted-light;
+    font-size: 0.78rem;
+  }
+}
+
+.footer__made {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+
+  svg {
+    color: $brand-500;
+  }
+}
+
+@include below(1080px) {
+  .footer__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem 2rem;
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@include below(720px) {
+  .footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer__column--contact {
+    grid-column: 1 / -1;
+  }
+}
+
+@include below(560px) {
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer__column--contact {
+    grid-column: auto;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}

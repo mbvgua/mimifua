@@ -1,0 +1,15 @@
+{% from "partials/icons.html" import icon %}
+<section class="cta-band">
+  <div class="cta-band__bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="container cta-band__inner" data-reveal>
+    <div>
+      <span class="eyebrow eyebrow--light">{{ icon("sparkles", "h-4 w-4") }} Ready when you are</span>
+      <h2>Put your laundry on our list.</h2>
+      <p>Book a pickup in under two minutes. We will do the rest — and bring it back folded.</p>
+    </div>
+    <div class="cta-band__actions">
+      <a href="/contact-us" class="btn btn--sun btn--lg">Book a pickup {{ icon("arrow-right", "h-5 w-5") }}</a>
+      <a href="{{ contact.whatsapp }}" class="btn btn--ghost-light btn--lg" target="_blank" rel="noreferrer">{{ icon("whatsapp", "h-5 w-5") }} WhatsApp us</a>
+    </div>
+  </div>
+</section>

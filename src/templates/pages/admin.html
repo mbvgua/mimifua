@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+
+{% block body_class %}page-admin{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container page-hero__grid">
+    <div>
+      <p class="kicker">Studio admin</p>
+      <h1 class="page-hero__title">Accounts</h1>
+    </div>
+    <div class="page-hero__aside">
+      <p class="page-hero__body">Everyone with a MimiFua account. Newest first.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="admin-table">
+      <div class="admin-table__head">
+        <span>Name</span>
+        <span>Email</span>
+        <span>Role</span>
+        <span>Status</span>
+        <span>Joined</span>
+      </div>
+      {% for account in accounts %}
+      <div class="admin-table__row">
+        <strong>{{ account.username }}</strong>
+        <span>{{ account.email }}</span>
+        <span class="tag">{{ account.role.value }}</span>
+        <span>{{ "Active" if account.is_active else "Paused" }}</span>
+        <span>{{ account.created_at.strftime("%d %b %Y") }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

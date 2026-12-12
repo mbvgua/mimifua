@@ -1,0 +1,305 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% from "partials/faq.html" import faq_list %}
+
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+<section class="home-hero">
+  <div class="container home-hero__grid">
+    <div class="home-hero__copy" data-reveal>
+      <span class="home-hero__status">
+        <span class="home-hero__status-dot" aria-hidden="true"></span>
+        Pickup within the next few hours
+      </span>
+      <h1 class="home-hero__title">
+        More living,<br>
+        <span class="home-hero__title-accent">less laundry.</span>
+      </h1>
+      <p class="home-hero__body">
+        You do the living, we will do the laundry. We collect, clean and return
+        your clothes in 24 hours — so your weekends belong to you again.
+      </p>
+      <div class="home-hero__actions">
+        <a href="/contact-us" class="btn btn--sun btn--lg">
+          Schedule a pickup {{ icon("arrow-right", "h-5 w-5") }}
+        </a>
+        <a href="/our-services" class="btn btn--outline btn--lg">
+          See prices &amp; services
+        </a>
+      </div>
+      <div class="home-hero__proof">
+        <div class="home-hero__avatars" aria-hidden="true">
+          {% for testimonial in testimonials[:3] %}
+          <img src="{{ testimonial.photo }}" alt="" width="40" height="40" loading="lazy">
+          {% endfor %}
+        </div>
+        <div class="home-hero__rating">
+          <span class="stars" aria-label="Rated 4.9 out of 5">
+            {% for _ in range(5) %}{{ icon("star", "h-3.5 w-3.5") }}{% endfor %}
+          </span>
+          <p>Trusted by 2,500+ Nairobi homes</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-hero__visual" data-reveal data-reveal-delay="120">
+      <div class="home-hero__frame">
+        <img class="home-hero__image" src="{{ hero_image }}" alt="{{ hero_image_alt }}" width="1100" height="1100" fetchpriority="high">
+        <div class="home-hero__float home-hero__float--pickup">
+          <span class="home-hero__float-icon">{{ icon("truck", "h-5 w-5") }}</span>
+          <div>
+            <strong>Pickup today</strong>
+            <span>4:00 – 6:00pm</span>
+          </div>
+        </div>
+        <div class="home-hero__float home-hero__float--fresh">
+          <span class="home-hero__float-icon home-hero__float-icon--mint">{{ icon("sparkles", "h-5 w-5") }}</span>
+          <div>
+            <strong>Fresh &amp; folded</strong>
+            <span>In 24 hours</span>
+          </div>
+        </div>
+      </div>
+      <p class="home-hero__note">
+        {{ icon("leaf", "h-4 w-4") }}
+        Low-water machines &amp; biodegradable detergent
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="benefit-strip" aria-label="Why MimiFua">
+  <div class="container benefit-strip__grid">
+    <div class="benefit-strip__item">
+      <span>{{ icon("truck", "h-5 w-5") }}</span>
+      <p>Free pickup &amp; delivery</p>
+    </div>
+    <div class="benefit-strip__item">
+      <span>{{ icon("clock", "h-5 w-5") }}</span>
+      <p>24-hour turnaround</p>
+    </div>
+    <div class="benefit-strip__item">
+      <span>{{ icon("leaf", "h-5 w-5") }}</span>
+      <p>Eco-friendly cleaning</p>
+    </div>
+    <div class="benefit-strip__item">
+      <span>{{ icon("shield", "h-5 w-5") }}</span>
+      <p>Satisfaction guaranteed</p>
+    </div>
+  </div>
+</section>
+
+<section class="section home-how" id="how-it-works">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="eyebrow">{{ icon("calendar", "h-4 w-4") }} How it works</span>
+      <h2 class="section-title">Book it. Bag it. Breathe.</h2>
+      <p class="section-lead">
+        Three simple steps between your overflowing basket and a very free
+        weekend.
+      </p>
+    </div>
+
+    <div class="home-how__grid">
+      {% for step in steps %}
+      <article class="home-how__card" data-reveal data-reveal-delay="{{ loop.index0 * 90 }}">
+        <span class="home-how__number">Step {{ step.number }}</span>
+        <span class="home-how__icon">{{ icon(step.icon, "h-6 w-6") }}</span>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.body }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section home-services" id="services">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="eyebrow">{{ icon("basket", "h-4 w-4") }} Prices &amp; services</span>
+      <h2 class="section-title">High-end cleaning. High-street prices.</h2>
+      <p class="section-lead">
+        We pick up, clean and deliver your laundry for less than you would spend
+        at the local cleaners.
+      </p>
+    </div>
+
+    <div class="home-services__grid">
+      {% for service in services[:3] %}
+      <article class="home-service-card" data-reveal data-reveal-delay="{{ loop.index0 * 90 }}">
+        <a href="/our-services#{{ service.slug }}" class="home-service-card__media" aria-label="Learn more about {{ service.name }}">
+          <img src="{{ service.gallery[0] }}" alt="{{ service.gallery_alt[0] }}" width="900" height="700" loading="lazy">
+          <span class="home-service-card__tag">{{ service.price }}</span>
+        </a>
+        <div class="home-service-card__body">
+          <span class="home-service-card__icon">{{ icon(service.icon, "h-5 w-5") }}</span>
+          <h3>{{ service.name }}</h3>
+          <p>{{ service.tagline }}. {{ service.description }}</p>
+          <div class="home-service-card__foot">
+            <span>{{ icon("clock", "h-4 w-4") }} {{ service.turnaround }}</span>
+            <a href="/our-services#{{ service.slug }}">See details {{ icon("arrow-right", "h-4 w-4") }}</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="home-services__more">
+      <p>Duvets, sneakers, business linen — if it can be cleaned, we probably do it.</p>
+      <a href="/our-services" class="btn btn--outline">Explore all services {{ icon("arrow-right", "h-4 w-4") }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section home-tracking">
+  <div class="container home-tracking__grid">
+    <div class="home-tracking__copy" data-reveal>
+      <span class="eyebrow">{{ icon("package", "h-4 w-4") }} Stay in control</span>
+      <h2 class="section-title">Know exactly where your laundry is.</h2>
+      <p>
+        No guessing, no chasing. Follow your order from pickup to doorstep and
+        reschedule whenever life gets in the way.
+      </p>
+      <ul class="check-list">
+        <li>{{ icon("check", "h-4 w-4") }} Instant order updates by WhatsApp and email</li>
+        <li>{{ icon("check", "h-4 w-4") }} Track your rider in real time</li>
+        <li>{{ icon("check", "h-4 w-4") }} Easily reschedule a delivery</li>
+      </ul>
+      <a href="/auth/register" class="btn btn--primary">Create an account {{ icon("arrow-right", "h-4 w-4") }}</a>
+    </div>
+
+    <div class="home-tracking__visual" data-reveal data-reveal-delay="120">
+      <div class="tracking-card">
+        <div class="tracking-card__top">
+          <div>
+            <span>Order MF-2041</span>
+            <strong>Wash &amp; Fold · 8.4 kg</strong>
+          </div>
+          <span class="tracking-card__status">Out for delivery</span>
+        </div>
+
+        <div class="tracking-card__steps">
+          <div class="tracking-step is-done">
+            <span class="tracking-step__dot">{{ icon("check", "h-3.5 w-3.5") }}</span>
+            <div><strong>Picked up</strong><span>Today, 9:12am</span></div>
+          </div>
+          <div class="tracking-step is-done">
+            <span class="tracking-step__dot">{{ icon("check", "h-3.5 w-3.5") }}</span>
+            <div><strong>Washed &amp; folded</strong><span>Today, 1:40pm</span></div>
+          </div>
+          <div class="tracking-step is-active">
+            <span class="tracking-step__dot">{{ icon("truck", "h-3.5 w-3.5") }}</span>
+            <div><strong>Out for delivery</strong><span>Arriving today, 4 – 6pm</span></div>
+          </div>
+          <div class="tracking-step">
+            <span class="tracking-step__dot">{{ icon("home", "h-3.5 w-3.5") }}</span>
+            <div><strong>Delivered</strong><span>We will let you know</span></div>
+          </div>
+        </div>
+
+        <div class="tracking-card__footer">
+          <img src="{{ testimonials[0].photo }}" alt="" width="40" height="40" loading="lazy">
+          <div>
+            <strong>Kelvin is on the way</strong>
+            <span>Your rider · 5 minutes away</span>
+          </div>
+          <a href="/dashboard">Track</a>
+        </div>
+      </div>
+      <div class="home-tracking__badge">
+        {{ icon("bolt", "h-4 w-4") }} Same-day express available
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include "partials/stats.html" %}
+
+<section class="section home-audiences">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <span class="eyebrow">{{ icon("users", "h-4 w-4") }} Made for your kind of busy</span>
+      <h2 class="section-title">Let us lighten the load.</h2>
+      <p class="section-lead">
+        Whether it is a family wash pile, a working wardrobe or a full property
+        to keep fresh, we have a rhythm for it.
+      </p>
+    </div>
+
+    <div class="home-audiences__grid">
+      <article class="audience-card" data-reveal>
+        <span class="audience-card__icon">{{ icon("home", "h-5 w-5") }}</span>
+        <h3>Families</h3>
+        <p>Spend time with the people you love, not the laundry basket.</p>
+        <a href="/our-services#wash-and-fold">Wash &amp; fold {{ icon("arrow-right", "h-4 w-4") }}</a>
+      </article>
+      <article class="audience-card" data-reveal data-reveal-delay="70">
+        <span class="audience-card__icon">{{ icon("user", "h-5 w-5") }}</span>
+        <h3>Professionals</h3>
+        <p>Make laundry our job while you focus on yours. Sharp shirts, sorted.</p>
+        <a href="/our-services#ironing">Ironing &amp; pressing {{ icon("arrow-right", "h-4 w-4") }}</a>
+      </article>
+      <article class="audience-card" data-reveal data-reveal-delay="140">
+        <span class="audience-card__icon">{{ icon("package", "h-5 w-5") }}</span>
+        <h3>Businesses</h3>
+        <p>Reliable volume laundry for hotels, Airbnbs, salons, gyms and offices.</p>
+        <a href="/contact-us?plan=business">Talk to our team {{ icon("arrow-right", "h-4 w-4") }}</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section home-reviews">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">{{ icon("quote", "h-4 w-4") }} Kind words</span>
+        <h2 class="section-title">Fresh clothes. Even fresher reviews.</h2>
+      </div>
+      <div class="home-reviews__rating">
+        <span class="stars">{% for _ in range(5) %}{{ icon("star", "h-4 w-4") }}{% endfor %}</span>
+        <p><strong>4.9 / 5</strong> from 180+ reviews</p>
+      </div>
+    </div>
+
+    <div class="home-reviews__grid">
+      {% for testimonial in testimonials[:3] %}
+      <article class="review-card" data-reveal data-reveal-delay="{{ loop.index0 * 90 }}">
+        <span class="review-card__quote">{{ icon("quote", "h-6 w-6") }}</span>
+        <span class="stars">{% for _ in range(testimonial.rating) %}{{ icon("star", "h-4 w-4") }}{% endfor %}</span>
+        <blockquote>“{{ testimonial.quote }}”</blockquote>
+        <div class="review-card__person">
+          <img src="{{ testimonial.photo }}" alt="" width="44" height="44" loading="lazy">
+          <div><strong>{{ testimonial.name }}</strong><span>{{ testimonial.role }}</span></div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section home-faq">
+  <div class="container home-faq__inner">
+    <div class="section-head section-head--center">
+      <span class="eyebrow">{{ icon("info", "h-4 w-4") }} Good to know</span>
+      <h2 class="section-title">Have questions? We are here to help.</h2>
+      <p class="section-lead">
+        Pickup areas, pricing, delicate fabrics, payment. If it is not here, a
+        real person is one message away.
+      </p>
+    </div>
+
+    {{ faq_list(faqs, numbered=false) }}
+
+    <div class="home-faq__more">
+      <a href="/faqs" class="btn btn--outline">See all questions {{ icon("arrow-right", "h-4 w-4") }}</a>
+      <a href="{{ contact.whatsapp }}" class="link-arrow" target="_blank" rel="noreferrer">
+        {{ icon("whatsapp", "h-4 w-4") }} Ask us on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+{% include "partials/cta.html" %}
+{% endblock %}

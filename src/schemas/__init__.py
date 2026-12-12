@@ -1,0 +1,1 @@
+"""MimiFua schemas package."""

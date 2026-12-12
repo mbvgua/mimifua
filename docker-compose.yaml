@@ -1,14 +1,18 @@
 services:
-
-  frontend:
-    image: mbvgua/mimifua-frontend
+  web:
+    build: .
+    container_name: mimifua_web
     restart: unless-stopped
-    container_name: mimifua_frontend
-
-  watchtower:
-    image: nickfedor/watchtower
+    ports:
+      - "8000:8000"
     environment:
-      - WATCHTOWER_POLL_INTERVAL=60
+      ENVIRONMENT: production
+      # Set to "true" only when the site is served over HTTPS.
+      SECURE_HTTPS_COOKIES_ONLY: "false"
+      SECRET_KEY: ${SECRET_KEY:-change-me-before-deploying}
+      DATABASE_URL: sqlite+aiosqlite:////app/data/mimifua.db
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-    container_name: watchtower
+      - mimifua_data:/app/data
+
+volumes:
+  mimifua_data:

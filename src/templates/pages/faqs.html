@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% from "partials/icons.html" import icon %}
+{% from "partials/faq.html" import faq_list %}
+
+{% block body_class %}page-faqs{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero--faqs">
+  <div class="page-hero__bubbles" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="container page-hero__center" data-reveal>
+    <span class="eyebrow">{{ icon("info", "h-4 w-4") }} Help centre</span>
+    <h1 class="page-hero__title">Ask us <span class="highlight highlight--underline">anything.</span></h1>
+    <p class="page-hero__body page-hero__body--center">
+      Pickup areas, prices, delicate fabrics, payments — it is all here. And if
+      it is not, a real human is ready on WhatsApp.
+    </p>
+  </div>
+</section>
+
+<section class="section faq-page">
+  <div class="container">
+    <div class="faq-page__tools" data-faq-controls>
+      <div class="faq-search">
+        <span class="faq-search__icon">{{ icon("info", "h-4 w-4") }}</span>
+        <label class="sr-only" for="faq-search">Search frequently asked questions</label>
+        <input id="faq-search" type="search" placeholder="Search a question…" data-faq-search autocomplete="off">
+        <button type="button" class="faq-search__clear" data-faq-clear aria-label="Clear search">{{ icon("close", "h-4 w-4") }}</button>
+      </div>
+      <div class="faq-filters" data-faq-filters>
+        {% for category in categories %}
+        <button type="button" class="faq-filter{% if loop.first %} is-active{% endif %}" data-faq-filter="{{ category }}"{% if loop.first %} aria-pressed="true"{% else %} aria-pressed="false"{% endif %}>{{ category }}</button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="faq-page__layout">
+      <div class="faq-page__main">
+        {{ faq_list(faqs) }}
+        <div class="faq-empty" data-faq-empty hidden>
+          <span class="faq-empty__icon">{{ icon("sparkles", "h-6 w-6") }}</span>
+          <h2>No matches just yet.</h2>
+          <p>Try a different word, or send the question straight to our team.</p>
+          <a href="{{ contact.whatsapp }}" class="btn btn--primary" target="_blank" rel="noreferrer">Ask on WhatsApp {{ icon("whatsapp", "h-4 w-4") }}</a>
+        </div>
+      </div>
+
+      <aside class="faq-help" data-reveal>
+        <div class="faq-help__card">
+          <span class="faq-help__icon">{{ icon("heart", "h-6 w-6") }}</span>
+          <h2>Still stuck?</h2>
+          <p>Send us a message and we will answer within one working day — usually much sooner.</p>
+          <a href="{{ contact.whatsapp }}" class="btn btn--primary btn--block" target="_blank" rel="noreferrer">{{ icon("whatsapp", "h-4 w-4") }} WhatsApp us</a>
+          <a href="/contact-us" class="btn btn--outline btn--block">Send a message {{ icon("arrow-right", "h-4 w-4") }}</a>
+          <div class="faq-help__details">
+            <a href="{{ contact.phone_href }}">{{ icon("phone", "h-4 w-4") }} {{ contact.phone }}</a>
+            <a href="mailto:{{ contact.email }}">{{ icon("mail", "h-4 w-4") }} {{ contact.email }}</a>
+            <p>{{ icon("clock", "h-4 w-4") }} {{ contact.hours_week }}</p>
+          </div>
+        </div>
+
+        <div class="faq-help__tip">
+          <span>{{ icon("bolt", "h-5 w-5") }}</span>
+          <p><strong>Booking before 10am?</strong> You can choose same-day express at checkout.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% include "partials/cta.html" %}
+{% endblock %}
