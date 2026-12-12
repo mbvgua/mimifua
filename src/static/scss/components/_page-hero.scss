@@ -1,65 +1,17 @@
 // Shared interior-page hero. Home uses its own larger hero.
 
 .page-hero {
-  @include textured-bg;
   position: relative;
   overflow: hidden;
-  padding-block: clamp(3rem, 7vw, 5.5rem) clamp(3rem, 6vw, 4.75rem);
-  background-color: $brand-50;
-
-  &::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba($brand-600, 0.2), transparent);
-  }
+  padding-block: clamp(3rem, 6.5vw, 5.25rem) clamp(3rem, 6vw, 4.75rem);
+  border-bottom: 1px solid $border;
+  background:
+    radial-gradient(circle at 88% 6%, rgba($brand-200, 0.45), transparent 34%),
+    radial-gradient(circle at 4% 96%, rgba($sun-300, 0.28), transparent 26%),
+    $cream;
 
   &__bubbles {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-
-    span {
-      position: absolute;
-      border-radius: 50%;
-      border: 1px solid rgba($brand-500, 0.18);
-      background: rgba($white, 0.4);
-
-      &:nth-child(1) {
-        top: 12%;
-        left: 4%;
-        width: 4.5rem;
-        height: 4.5rem;
-        animation: float 8s $ease infinite;
-      }
-
-      &:nth-child(2) {
-        top: 62%;
-        left: 12%;
-        width: 2rem;
-        height: 2rem;
-        background: rgba($sun-300, 0.5);
-        animation: float 6s $ease infinite 1s;
-      }
-
-      &:nth-child(3) {
-        top: 18%;
-        right: 6%;
-        width: 6rem;
-        height: 6rem;
-        animation: float 9s $ease infinite 0.5s;
-      }
-
-      &:nth-child(4) {
-        right: 20%;
-        bottom: 8%;
-        width: 2.5rem;
-        height: 2.5rem;
-        background: rgba($mint-300, 0.5);
-        animation: float 7s $ease infinite 1.5s;
-      }
-    }
+    display: none;
   }
 
   &__grid {
@@ -82,7 +34,7 @@
     text-wrap: balance;
 
     &--wide {
-      font-size: clamp(2.6rem, 6vw, 4.6rem);
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
     }
   }
 
@@ -90,7 +42,7 @@
     max-width: 35rem;
     margin-top: 1.1rem;
     font-size: clamp(0.98rem, 1.6vw, 1.08rem);
-    line-height: 1.75;
+    line-height: 1.7;
 
     &--center {
       margin-inline: auto;
@@ -111,11 +63,11 @@
     gap: 0.45rem;
     margin-top: 1.4rem;
     color: $muted;
-    font-size: 0.8rem;
-    font-weight: 600;
+    font-size: 0.82rem;
+    font-weight: 500;
 
     svg {
-      color: $brand-600;
+      color: $brand-500;
     }
   }
 
@@ -128,10 +80,8 @@
     width: 82%;
     margin-left: auto;
     overflow: hidden;
-    border: 6px solid $white;
-    border-radius: 2.5rem 1rem 2.5rem 1rem;
+    border-radius: $radius-xl;
     box-shadow: $shadow-lift;
-    transform: rotate(1.5deg);
 
     img {
       width: 100%;
@@ -148,9 +98,8 @@
     width: 45%;
     overflow: hidden;
     border: 5px solid $white;
-    border-radius: 1rem 2.2rem 1rem 2.2rem;
+    border-radius: $radius-lg;
     box-shadow: $shadow-soft;
-    transform: rotate(-3deg);
 
     img {
       width: 100%;
@@ -171,7 +120,6 @@
     border-radius: $radius-md;
     background: $white;
     box-shadow: $shadow-soft;
-    animation: bob 6s $ease infinite;
 
     &-icon {
       display: grid;
@@ -179,7 +127,7 @@
       width: 2.2rem;
       height: 2.2rem;
       border-radius: $radius-sm;
-      background: $brand-50;
+      background: $brand-100;
       color: $brand-700;
     }
 

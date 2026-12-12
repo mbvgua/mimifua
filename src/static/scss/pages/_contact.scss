@@ -41,7 +41,7 @@
     }
 
     strong {
-      color: $navy-900;
+      color: $ink;
       font-size: 0.78rem;
     }
 
@@ -104,7 +104,7 @@
   }
 
   p {
-    color: $navy-800;
+    color: $ink;
     font-size: 0.78rem;
     line-height: 1.55;
   }
@@ -181,8 +181,8 @@
     }
 
     &--ink {
-      background: rgba($navy-900, 0.08);
-      color: $navy-900;
+      background: $cream-deep;
+      color: $ink;
     }
   }
 
@@ -292,7 +292,7 @@
     padding: 0.38rem 0.7rem;
     border-radius: $radius-pill;
     background: $white;
-    color: $navy-800;
+    color: $ink;
     font-size: 0.74rem;
     font-weight: 600;
     box-shadow: $shadow-sm;

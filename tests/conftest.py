@@ -15,7 +15,7 @@ from pathlib import Path
 TEST_ROOT = Path(tempfile.mkdtemp(prefix="mimifua-tests-"))
 TEST_DB = TEST_ROOT / "test.db"
 
-os.environ["DATABASE_URL"] = str(TEST_DB)
+os.environ["DATABASE_URL"] = f"sqlite+aiosqlite:///{TEST_DB}"
 os.environ["SECRET_KEY"] = "test-only-secret-key"
 os.environ["ENVIRONMENT"] = "development"
 os.environ["SECURE_HTTPS_COOKIES_ONLY"] = "false"

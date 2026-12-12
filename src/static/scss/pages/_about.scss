@@ -1,22 +1,176 @@
-// About page: founder story, values, timeline and team cards.
+// About page: story hero, founder story, values, timeline and team.
 
-.story {
-  &--page {
-    background: $white;
-  }
+.about-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3rem, 6.5vw, 5.5rem);
+  border-bottom: 1px solid $border;
+  background:
+    radial-gradient(circle at 88% 8%, rgba($brand-200, 0.5), transparent 34%),
+    radial-gradient(circle at 4% 96%, rgba($sun-300, 0.26), transparent 26%),
+    $cream;
 
-  &__grid--page {
+  &__grid {
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;
     gap: clamp(2.5rem, 6vw, 5rem);
     align-items: center;
   }
 
+  &__title {
+    margin-top: 1rem;
+    font-size: clamp(2.6rem, 5.4vw, 4.4rem);
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  &__body {
+    max-width: 35rem;
+    margin-top: 1.15rem;
+    font-size: clamp(1rem, 1.6vw, 1.08rem);
+    line-height: 1.7;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: 1.65rem;
+  }
+
+  &__facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid $border-strong;
+
+    dt {
+      color: $brand-700;
+      font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    dd {
+      margin: 0.2rem 0 0;
+      color: $muted;
+      font-size: 0.8rem;
+      line-height: 1.4;
+    }
+  }
+
+  &__visual {
+    position: relative;
+  }
+
+  &__image {
+    width: 100%;
+    aspect-ratio: 5 / 5.6;
+    object-fit: cover;
+    border-radius: clamp(1.25rem, 2.5vw, 1.75rem);
+    box-shadow: $shadow-lift;
+  }
+
+  &__quote {
+    position: absolute;
+    left: -1.25rem;
+    bottom: 1.5rem;
+    width: min(19rem, 82%);
+    padding: 1rem 1.15rem;
+    border: 1px solid $border;
+    border-radius: $radius-md;
+    background: $white;
+    box-shadow: $shadow-soft;
+
+    svg {
+      color: $brand-300;
+    }
+
+    p {
+      margin-top: 0.3rem;
+      color: $ink;
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+  }
+
+  &__badge {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: $radius-xs;
+    background: $sun-400;
+    color: $brand-950;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+}
+
+.about-story {
+  background: $white;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  &__visual {
+    position: relative;
+    padding-bottom: 1.5rem;
+  }
+
+  &__visual img {
+    width: 100%;
+    aspect-ratio: 4 / 4.6;
+    object-fit: cover;
+    border-radius: $radius-xl;
+    box-shadow: $shadow-soft;
+  }
+
+  &__stat {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 0;
+    padding: 0.85rem 1.1rem;
+    border-radius: $radius-md;
+    background: $brand-800;
+    color: $white;
+    box-shadow: $shadow-soft;
+
+    strong,
+    span {
+      display: block;
+    }
+
+    strong {
+      color: $white;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    span {
+      margin-top: 0.15rem;
+      color: rgba($white, 0.72);
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+  }
+
   &__copy {
     p {
       margin-top: 1rem;
       font-size: 0.96rem;
-      line-height: 1.78;
+      line-height: 1.75;
     }
   }
 
@@ -28,17 +182,16 @@
     padding-top: 1.4rem;
     border-top: 1px solid $border;
 
-    &-mark {
+    > span {
       display: grid;
       place-items: center;
       width: 2.8rem;
       height: 2.8rem;
       border-radius: 50%;
-      background: linear-gradient(140deg, $brand-400, $brand-700);
+      background: $brand-800;
       color: $white;
-      font-family: $font-display;
-      font-size: 1.4rem;
-      font-style: italic;
+      font-size: 1.05rem;
+      font-weight: 700;
     }
 
     strong,
@@ -55,148 +208,73 @@
       font-size: 0.76rem;
     }
   }
-
-  &__visual--page {
-    position: relative;
-    padding: 0 0 2.5rem 1.5rem;
-
-    > img {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      border: 6px solid $cream;
-      border-radius: 2.5rem 1rem 2.5rem 1rem;
-      box-shadow: $shadow-lift;
-    }
-
-    &::before {
-      content: "";
-      position: absolute;
-      top: -1.25rem;
-      left: 0;
-      width: 55%;
-      height: 45%;
-      border-radius: $radius-xl;
-      background: rgba($sun-300, 0.45);
-      z-index: 0;
-    }
-  }
-
-  &__quote {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    z-index: 2;
-    width: min(19rem, 82%);
-    padding: 1.1rem 1.2rem;
-    border: 1px solid $border;
-    border-radius: $radius-md;
-    background: $white;
-    box-shadow: $shadow-soft;
-
-    svg {
-      color: rgba($brand-500, 0.65);
-    }
-
-    p {
-      margin-top: 0.35rem;
-      color: $navy-900;
-      font-family: $font-display;
-      font-size: 1rem;
-      line-height: 1.45;
-    }
-  }
-
-  &__since {
-    position: absolute;
-    top: 1.2rem;
-    left: 0;
-    z-index: 2;
-    padding: 0.4rem 0.75rem;
-    border-radius: $radius-pill;
-    background: $navy-950;
-    color: $sun-300;
-    font-size: 0.66rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    transform: rotate(-4deg);
-  }
 }
 
-.values {
-  background:
-    radial-gradient(circle at 82% 12%, rgba($brand-200, 0.4), transparent 28%),
-    $cream-deep;
+.about-values {
+  background: $cream;
 
   &__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1.25rem, 3vw, 2rem);
+    gap: clamp(1rem, 2.5vw, 1.5rem);
   }
 }
 
 .value-card {
-  @include card($radius-xl);
-  @include hover-lift;
-  position: relative;
-  overflow: hidden;
-  padding: clamp(1.6rem, 3vw, 2.2rem);
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  background: $white;
+  transition: transform 0.35s $ease, box-shadow 0.35s $ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-soft;
+  }
 
   &__icon {
     display: grid;
     place-items: center;
-    width: 3.2rem;
-    height: 3.2rem;
-    margin-bottom: 1.15rem;
-    border-radius: 1.15rem;
-    background: $brand-50;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 1rem;
+    border-radius: 0.85rem;
+    background: $brand-100;
     color: $brand-700;
   }
 
   h3 {
-    font-size: 1.4rem;
+    font-size: 1.3rem;
   }
 
   p {
-    margin-top: 0.55rem;
-    font-size: 0.9rem;
-    line-height: 1.72;
-  }
-
-  &__number {
-    position: absolute;
-    right: 1rem;
-    bottom: 0.4rem;
-    color: rgba($brand-600, 0.08);
-    font-family: $font-display;
-    font-size: 5rem;
-    font-weight: 600;
-    line-height: 1;
+    margin-top: 0.5rem;
+    font-size: 0.92rem;
+    line-height: 1.7;
   }
 }
 
-.timeline {
+.about-timeline {
   background: $white;
 
   &__list {
     position: relative;
     display: grid;
-    gap: 1.4rem;
+    gap: 1.15rem;
 
     &::before {
       content: "";
       position: absolute;
-      top: 1rem;
-      bottom: 1rem;
-      left: calc(6.5rem + 1rem + 0.45rem);
+      top: 1.5rem;
+      bottom: 1.5rem;
+      left: calc(6.5rem + 1rem + 0.4rem);
       width: 2px;
-      background: linear-gradient(180deg, $brand-300, rgba($brand-300, 0.1));
+      background: $border-strong;
     }
   }
+}
 
+.timeline {
   &__item {
     display: grid;
     grid-template-columns: 6.5rem 2.5rem 1fr;
@@ -204,20 +282,19 @@
     gap: 1rem;
 
     &:hover .timeline__dot {
-      background: $brand-600;
-      box-shadow: 0 0 0 6px rgba($brand-500, 0.16);
+      border-color: $brand-500;
+      background: $brand-500;
     }
   }
 
   &__year {
     grid-column: 1;
     grid-row: 1;
-    padding-top: 0.9rem;
+    padding-top: 1rem;
     color: $brand-700;
-    font-family: $font-display;
-    font-size: 1.5rem;
-    font-style: italic;
-    font-weight: 600;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
     text-align: right;
   }
 
@@ -227,24 +304,24 @@
     grid-column: 2;
     grid-row: 1;
     justify-self: start;
-    width: 0.9rem;
-    height: 0.9rem;
-    margin-top: 1.25rem;
-    border: 3px solid $white;
+    width: 0.85rem;
+    height: 0.85rem;
+    margin-top: 1.4rem;
+    margin-left: 0.15rem;
+    border: 2px solid $brand-300;
     border-radius: 50%;
-    background: $brand-300;
-    box-shadow: 0 0 0 4px rgba($brand-500, 0.1);
-    transition: background-color 0.3s $ease, box-shadow 0.3s $ease;
+    background: $white;
+    transition: background-color 0.25s $ease, border-color 0.25s $ease;
   }
 
   &__content {
     grid-column: 3;
     grid-row: 1;
-    padding: 1rem 1.25rem;
+    padding: 1.1rem 1.25rem;
     border: 1px solid $border;
     border-radius: $radius-md;
     background: $cream;
-    transition: background-color 0.3s $ease, box-shadow 0.3s $ease;
+    transition: background-color 0.25s $ease, box-shadow 0.25s $ease;
 
     &:hover {
       background: $white;
@@ -252,49 +329,45 @@
     }
 
     h3 {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
     }
 
     p {
       margin-top: 0.35rem;
-      font-size: 0.88rem;
-      line-height: 1.68;
+      font-size: 0.9rem;
+      line-height: 1.65;
     }
   }
 }
 
-.team {
-  background: $cream-deep;
+.about-team {
+  background: $cream;
 
   &__grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(1rem, 2.4vw, 1.6rem);
+    gap: clamp(1rem, 2.4vw, 1.5rem);
   }
 }
 
 .team-card {
-  @include card($radius-lg);
   overflow: hidden;
-  transition: transform 0.4s $ease, box-shadow 0.4s $ease;
+  border: 1px solid $border;
+  border-radius: $radius-lg;
+  background: $white;
+  transition: transform 0.35s $ease, box-shadow 0.35s $ease;
 
   &:hover {
-    box-shadow: $shadow-lift;
-    transform: translateY(-5px);
+    box-shadow: $shadow-soft;
+    transform: translateY(-4px);
 
     .team-card__photo img {
-      transform: scale(1.05);
-    }
-
-    .team-card__socials {
-      opacity: 1;
-      transform: translateY(0);
+      transform: scale(1.04);
     }
   }
 
   &__photo {
-    position: relative;
-    aspect-ratio: 4 / 4.4;
+    aspect-ratio: 4 / 4.2;
     overflow: hidden;
     background: $brand-100;
 
@@ -302,42 +375,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.65s $ease;
-    }
-
-    &::after {
-      content: "";
-      position: absolute;
-      inset: 55% 0 0;
-      background: linear-gradient(180deg, transparent, rgba($navy-950, 0.5));
-    }
-  }
-
-  &__socials {
-    position: absolute;
-    right: 0.65rem;
-    bottom: 0.65rem;
-    z-index: 1;
-    display: flex;
-    gap: 0.35rem;
-    opacity: 0;
-    transform: translateY(6px);
-    transition: opacity 0.3s $ease, transform 0.3s $ease;
-
-    a {
-      display: grid;
-      place-items: center;
-      width: 2rem;
-      height: 2rem;
-      border-radius: 50%;
-      background: rgba($white, 0.92);
-      color: $navy-900;
-      transition: background-color 0.2s $ease, color 0.2s $ease;
-
-      &:hover {
-        background: $sun-400;
-        color: $navy-950;
-      }
+      transition: transform 0.6s $ease;
     }
   }
 
@@ -345,14 +383,14 @@
     padding: 1rem 1.1rem 1.15rem;
 
     h3 {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
     }
 
     > span {
       color: $brand-700;
       font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.07em;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
@@ -362,35 +400,79 @@
       line-height: 1.6;
     }
   }
+
+  &__socials {
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 0.8rem;
+
+    a {
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border: 1px solid $border;
+      border-radius: 50%;
+      color: $muted;
+      transition: background-color 0.2s $ease, border-color 0.2s $ease, color 0.2s $ease;
+
+      &:hover {
+        border-color: $brand-200;
+        background: $brand-100;
+        color: $brand-700;
+      }
+    }
+  }
 }
 
 @include below(1080px) {
-  .team__grid {
+  .about-team__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @include below(900px) {
-  .story__grid--page {
+  .about-hero__grid,
+  .about-story__grid {
     grid-template-columns: 1fr;
   }
 
-  .story__visual--page {
-    max-width: 30rem;
+  .about-hero__visual,
+  .about-story__visual {
+    max-width: 32rem;
     margin-inline: auto;
   }
 
-  .values__grid {
+  .about-hero__quote {
+    left: 0.75rem;
+  }
+
+  .about-values__grid {
     grid-template-columns: 1fr;
   }
 }
 
 @include below(640px) {
-  .timeline {
-    &__list::before {
-      left: 0.42rem;
-    }
+  .about-hero__facts {
+    gap: 0.75rem;
+  }
 
+  .about-hero__actions .btn {
+    width: 100%;
+  }
+
+  .about-hero__actions .btn--text {
+    width: auto;
+    justify-content: flex-start;
+  }
+
+  .about-timeline {
+    &__list::before {
+      left: 0.4rem;
+    }
+  }
+
+  .timeline {
     &__item {
       grid-template-columns: 2.5rem 1fr;
       gap: 0.75rem;
@@ -400,7 +482,7 @@
       grid-column: 2;
       grid-row: 1;
       padding-top: 0;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       text-align: left;
     }
 
@@ -417,7 +499,7 @@
     }
   }
 
-  .team__grid {
+  .about-team__grid {
     grid-template-columns: 1fr;
   }
 }
