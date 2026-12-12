@@ -46,18 +46,6 @@
       <p>{{ icon("clock", "h-4 w-4") }} {{ contact.hours_week }}</p>
     </div>
 
-    <div class="footer__newsletter">
-      <span class="footer__eyebrow">{{ icon("sparkles", "h-4 w-4") }} The fresh sheet</span>
-      <h2 class="footer__newsletter-title">Laundry tips, offers and the odd meme.</h2>
-      <p>One short email a month. Unsubscribe whenever you like.</p>
-      <form action="/api/newsletter" method="post" class="newsletter-form">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-        <input type="hidden" name="next_path" value="{{ current_path }}">
-        <label class="sr-only" for="newsletter-email">Email address</label>
-        <input id="newsletter-email" type="email" name="email" class="newsletter-form__input" placeholder="you@example.com" required autocomplete="email">
-        <button type="submit" class="btn btn--sun btn--sm">Join the list {{ icon("arrow-right", "h-4 w-4") }}</button>
-      </form>
-    </div>
   </div>
 
   <div class="container footer__bottom">

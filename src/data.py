@@ -69,8 +69,8 @@ HERO = {
         "MimiFua collects, washes, folds and returns your clothes in 24 hours. "
         "Free pickup within our Nairobi zones. Zero fuss, all freshness."
     ),
-    "image": image("1610557892470-55d9e80c0bce", 1100),
-    "image_alt": "A bright washing machine drum mid-cycle",
+    "image": image("1567113463300-102a7eb3cb26", 1100),
+    "image_alt": "Hands folding a neat pile of clean laundry",
     "detail_image": image("1517677208171-0bc6725a3e60", 640),
     "detail_alt": "A neat stack of freshly folded towels",
 }
@@ -95,7 +95,7 @@ SERVICES = [
             "Your daily essentials sorted by colour, washed in planet-friendly "
             "detergent, dried and folded into a tidy stack."
         ),
-        "price": "KSh 200 / kg",
+        "price": "From KSh 200 / kg",
         "turnaround": "24 hours",
         "includes": [
             "Colour + fabric sorting",
@@ -104,13 +104,13 @@ SERVICES = [
             "Free pickup over 5kg",
         ],
         "gallery": [
-            image("1610557892470-55d9e80c0bce", 900),
             image("1582735689369-4fe89db7114c", 900),
+            image("1610557892470-55d9e80c0bce", 900),
             image("1616627451515-cbc80e5ece35", 900),
         ],
         "gallery_alt": [
-            "A washing machine drum in motion",
             "A laundry basket filled with clean clothes",
+            "A washing machine drum in motion",
             "A cosy laundry room with folded clothes",
         ],
     },
@@ -162,12 +162,12 @@ SERVICES = [
         "gallery": [
             image("1527515637462-cff94eecc1ac", 900),
             image("1604335399105-a0c585fd81a1", 900),
-            image("1517677208171-0bc6725a3e60", 900),
+            image("1527986654082-0b5b3fef2632", 900),
         ],
         "gallery_alt": [
             "A carpet being deep cleaned",
             "A row of commercial laundry machines",
-            "A stack of clean white towels",
+            "A stack of clean white towels on a wooden stool",
         ],
     },
     {
@@ -189,13 +189,13 @@ SERVICES = [
         ],
         "gallery": [
             image("1489274495757-95c7c837b101", 900),
-            image("1567113463300-102a7eb3cb26", 900),
-            image("1602293589930-45aad59ba3ab", 900),
+            image("1714321960831-c8753b534400", 900),
+            image("1518168334734-591c8bfc5445", 900),
         ],
         "gallery_alt": [
             "An iron resting on an ironing board",
-            "Hands folding a pile of clothes",
-            "A pair of jeans on a hanger",
+            "A person pressing a white shirt with a steam iron",
+            "A woman steaming a garment in a laundry studio",
         ],
     },
     {
@@ -300,25 +300,25 @@ TEAM = [
         "name": "Amina Wanjiru",
         "role": "Founder & CEO",
         "bio": "Started MimiFua after one too many Sunday laundry marathons.",
-        "photo": image("1494790108377-be9c29b29330", 480),
+        "photo": image("1573496359142-b8d87734a5a2", 480),
     },
     {
         "name": "Brian Otieno",
         "role": "Head of Operations",
         "bio": "Keeps every machine, route and rider moving like clockwork.",
-        "photo": image("1500648767791-00dcc994a43e", 480),
+        "photo": image("1589386417686-0d34b5903d23", 480),
     },
     {
         "name": "Grace Muthoni",
         "role": "Customer Care Lead",
         "bio": "The voice behind our WhatsApp. Expect a quick reply and a smile.",
-        "photo": image("1517841905240-472988babdf9", 480),
+        "photo": image("1580489944761-15a19d654956", 480),
     },
     {
         "name": "Kevin Mwangi",
         "role": "Pickup & Delivery Lead",
         "bio": "Knows Nairobi's shortcuts and protects your whites with his life.",
-        "photo": image("1507003211169-0a1dd7228f2d", 480),
+        "photo": image("1506794778202-cad84cf45f1d", 480),
     },
 ]
 
@@ -589,7 +589,7 @@ ADDONS = [
     },
     {
         "name": "Fragrance finish",
-        "price": "KSh 100",
+        "price": "From KSh 100",
         "body": "A subtle, fabric-safe scent added to your final fold.",
         "icon": "flower",
     },

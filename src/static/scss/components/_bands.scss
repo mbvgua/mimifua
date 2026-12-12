@@ -3,45 +3,12 @@
 .stats-band {
   position: relative;
   overflow: hidden;
-  padding-block: clamp(2.75rem, 6vw, 4.25rem);
-  background:
-    radial-gradient(circle at 8% 20%, rgba($brand-500, 0.22), transparent 30%),
-    radial-gradient(circle at 90% 80%, rgba($sun-400, 0.1), transparent 28%),
-    linear-gradient(120deg, $navy-950, $navy-800);
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+  border-block: 1px solid $border;
+  background: $cream;
 
   &__bubbles {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-
-    span {
-      position: absolute;
-      border: 1px solid rgba($white, 0.1);
-      border-radius: 50%;
-
-      &:nth-child(1) {
-        top: -3rem;
-        left: 6%;
-        width: 9rem;
-        height: 9rem;
-      }
-
-      &:nth-child(2) {
-        right: 10%;
-        bottom: -4rem;
-        width: 12rem;
-        height: 12rem;
-      }
-
-      &:nth-child(3) {
-        top: 20%;
-        right: 32%;
-        width: 2.5rem;
-        height: 2.5rem;
-        background: rgba($sun-400, 0.16);
-        border-color: transparent;
-      }
-    }
+    display: none;
   }
 
   &__grid {
@@ -54,112 +21,112 @@
 }
 
 .stat {
+  position: relative;
+
+  & + &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(clamp(1.5rem, 4vw, 3rem) / -2);
+    width: 1px;
+    height: 2.6rem;
+    background: $border-strong;
+    transform: translateY(-50%);
+  }
+
   &__value {
     display: flex;
     align-items: baseline;
     justify-content: center;
     gap: 0.1rem;
-    color: $white;
+    color: $ink;
     font-family: $font-display;
-    font-size: clamp(2.2rem, 4.5vw, 3.4rem);
-    font-weight: 600;
+    font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+    font-weight: 800;
     line-height: 1;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.04em;
 
     span:last-child {
-      color: $brand-300;
-      font-size: 0.6em;
-      font-style: italic;
+      color: $brand-500;
+      font-size: 0.52em;
+      font-weight: 700;
     }
   }
 
   &__label {
     margin-top: 0.55rem;
-    color: rgba($white, 0.58);
-    font-size: 0.76rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    color: $muted;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
   }
 }
 
 .cta-band {
   position: relative;
-  overflow: hidden;
-  padding-block: clamp(3.25rem, 7vw, 5rem);
-  background:
-    radial-gradient(circle at 88% 18%, rgba($sun-400, 0.22), transparent 32%),
-    radial-gradient(circle at 6% 88%, rgba($brand-300, 0.2), transparent 34%),
-    linear-gradient(115deg, $brand-800, $brand-600 58%, $brand-700);
-  color: $white;
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+  background: $white;
 
   &__bubbles {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-
-    span {
-      position: absolute;
-      border: 1px solid rgba($white, 0.18);
-      border-radius: 50%;
-
-      &:nth-child(1) {
-        top: -2rem;
-        left: 4%;
-        width: 8rem;
-        height: 8rem;
-      }
-
-      &:nth-child(2) {
-        bottom: -3rem;
-        left: 32%;
-        width: 10rem;
-        height: 10rem;
-      }
-
-      &:nth-child(3) {
-        top: 12%;
-        right: 6%;
-        width: 3rem;
-        height: 3rem;
-        background: rgba($white, 0.08);
-      }
-
-      &:nth-child(4) {
-        right: 26%;
-        bottom: 10%;
-        width: 1.5rem;
-        height: 1.5rem;
-        background: rgba($sun-300, 0.4);
-        border-color: transparent;
-      }
-    }
+    display: none;
   }
 
   &__inner {
     position: relative;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: clamp(1.75rem, 5vw, 4rem);
+    padding: clamp(2rem, 5vw, 3.5rem);
+    border-radius: clamp(1.25rem, 3vw, 2rem);
+    background: linear-gradient(120deg, $brand-900, $brand-700 52%, $brand-500);
+    color: $white;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    &::before {
+      top: -5rem;
+      right: -2rem;
+      width: 15rem;
+      height: 15rem;
+      border: 1px solid rgba($white, 0.16);
+    }
+
+    &::after {
+      bottom: -6rem;
+      left: 30%;
+      width: 12rem;
+      height: 12rem;
+      background: rgba($white, 0.06);
+    }
 
     h2 {
+      position: relative;
       margin-top: 0.8rem;
       color: $white;
-      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      font-size: clamp(2rem, 4.2vw, 3rem);
       text-wrap: balance;
     }
 
     p {
+      position: relative;
       max-width: 34rem;
       margin-top: 0.65rem;
-      color: rgba($white, 0.8);
+      color: rgba($white, 0.82);
       font-size: 1rem;
       line-height: 1.7;
     }
   }
 
   &__actions {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
@@ -172,6 +139,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .stat:nth-child(3)::before {
+    display: none;
+  }
+
   .cta-band__inner {
     flex-direction: column;
     align-items: flex-start;
@@ -181,6 +152,10 @@
 @include below(560px) {
   .stats-band__grid {
     gap: 1.75rem 1rem;
+  }
+
+  .stat:nth-child(odd)::before {
+    display: none;
   }
 
   .cta-band__actions {

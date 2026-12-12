@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import uuid
 
-from src.security import safe_next_url
+from src.utils.csrf_tokens import safe_next_url
 
 DEMO_EMAIL = "demo@mimifua.co.ke"
 DEMO_PASSWORD = "freshclothes"

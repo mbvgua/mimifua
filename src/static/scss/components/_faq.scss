@@ -202,6 +202,42 @@
   }
 }
 
+.faq-preview {
+  background: $white;
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  &__intro {
+    position: sticky;
+    top: 7rem;
+
+    p {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .btn {
+      margin-top: 1.25rem;
+    }
+
+    .link-arrow {
+      display: flex;
+      margin-top: 1rem;
+      width: fit-content;
+    }
+  }
+
+  &--services {
+    background: $cream;
+  }
+}
+
 .faq-empty {
   padding: clamp(2rem, 5vw, 3rem);
   border: 1px dashed $border-strong;
@@ -232,5 +268,15 @@
     max-width: 26rem;
     margin: 0.5rem auto 1.2rem;
     font-size: 0.9rem;
+  }
+}
+
+@include below(900px) {
+  .faq-preview__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-preview__intro {
+    position: static;
   }
 }

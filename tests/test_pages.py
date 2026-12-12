@@ -8,10 +8,10 @@ import pytest
 @pytest.mark.parametrize(
     ("path", "expected"),
     [
-        ("/", "Today's board"),
+        ("/", "More living,"),
         ("/about-us", "Laundry people, not laundry machines."),
-        ("/our-services", "Clean clothes, minus the guesswork."),
-        ("/faqs", "Ask us anything."),
+        ("/our-services", "Clean clothes,"),
+        ("/faqs", "Ask us"),
         ("/contact-us", "laundry sorted"),
         ("/auth/login", "Welcome back."),
         ("/auth/register", "Less laundry."),

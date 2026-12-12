@@ -32,22 +32,23 @@
 
   &__card {
     padding: 1.5rem;
+    border: 1px solid $border;
     border-radius: $radius-xl;
     background:
-      radial-gradient(circle at 90% 0%, rgba($brand-400, 0.3), transparent 36%),
-      linear-gradient(160deg, $navy-900, $navy-800);
-    color: rgba($white, 0.72);
+      radial-gradient(circle at 92% 0%, rgba($brand-200, 0.5), transparent 42%),
+      $white;
+    color: $muted;
     box-shadow: $shadow-soft;
 
     h2 {
       margin-top: 0.8rem;
-      color: $white;
+      color: $ink;
       font-size: 1.55rem;
     }
 
     p {
       margin-block: 0.5rem 1.1rem;
-      color: rgba($white, 0.66);
+      color: $muted;
       font-size: 0.86rem;
       line-height: 1.65;
     }
@@ -63,8 +64,8 @@
     width: 2.9rem;
     height: 2.9rem;
     border-radius: $radius-md;
-    background: rgba($sun-400, 0.16);
-    color: $sun-300;
+    background: $brand-100;
+    color: $brand-700;
   }
 
   &__details {
@@ -72,7 +73,7 @@
     gap: 0.45rem;
     margin-top: 1.2rem;
     padding-top: 1rem;
-    border-top: 1px solid rgba($white, 0.12);
+    border-top: 1px solid $border;
 
     a,
     p {
@@ -80,18 +81,18 @@
       align-items: center;
       gap: 0.4rem;
       margin: 0;
-      color: rgba($white, 0.62);
+      color: $muted;
       font-size: 0.76rem;
       transition: color 0.2s $ease;
     }
 
     a:hover {
-      color: $white;
+      color: $brand-700;
     }
 
     svg {
       flex: none;
-      color: $brand-300;
+      color: $brand-500;
     }
   }
 
@@ -112,11 +113,11 @@
       height: 2rem;
       border-radius: $radius-pill;
       background: $sun-400;
-      color: $navy-950;
+      color: $ink;
     }
 
     p {
-      color: $navy-800;
+      color: $ink;
       font-size: 0.8rem;
       line-height: 1.55;
     }
